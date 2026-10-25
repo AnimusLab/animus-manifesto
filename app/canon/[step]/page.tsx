@@ -4,6 +4,13 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Link from "next/link";
 import MermaidDiagram from "../../components/MermaidDiagram";
+import {
+  ButtonLink,
+  Eyebrow,
+  PageHero,
+  Section,
+  SectionHead,
+} from "../../components/SiteUI";
 
 interface Props {
   params: Promise<{
@@ -33,9 +40,9 @@ const STEPS_DETAIL: Record<string, CanonStepDetail> = {
     technicalOverview: "The Ingest worker operates as an automated web-crawler and AST pre-parser. It listens to git webhooks and regulatory RSS feeds, normalizing non-standard document formats into structured AST node schemas for downstream compilation.",
     builtByLab: "Engineered Canon Ingest crawler, tracking 20+ statutory framework repositories with SHA-256 state matching and zero-copy diff calculation.",
     mermaidChart: `graph TD
-    classDef src fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8,font-family:monospace;
-    classDef proc fill:#0b0b14,stroke:#3b82f6,stroke-width:1.5px,color:#e5e5e5;
-    classDef out fill:#14532d,stroke:#22c55e,stroke-width:1px,color:#86efac;
+    classDef src fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad,font-family:monospace;
+    classDef proc fill:#14150e,stroke:#92965b,stroke-width:1.5px,color:#d6d7b2;
+    classDef out fill:#11120c,stroke:#b4b27f,stroke-width:1px,color:#c9c79b;
 
     S1["OWASP LLM Top 10 Repo"] --> P1["Canon Ingest Worker"]
     S2["NIST AI RMF Portal"] --> P1
@@ -74,9 +81,9 @@ $ canon ingest --source="https://github.com/OWASP/www-project-top-10-for-large-l
     technicalOverview: "The Approval step enforces human-in-the-loop governance for all critical invariant transitions. The generated evidence package contains full before-and-after diffs, regulatory citations, and risk scores, sealing the approved state inside an append-only ledger.",
     builtByLab: "Built Canon Evidence Package Generator and Ed25519 signing interface powering admin.animuslab.dev sovereign node whitelist cockpit.",
     mermaidChart: `graph TD
-    classDef draft fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8;
-    classDef human fill:#1f190d,stroke:#f59e0b,stroke-width:1.5px,color:#fde68a;
-    classDef ledger fill:#14532d,stroke:#22c55e,stroke-width:1px,color:#86efac;
+    classDef draft fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad;
+    classDef human fill:#1f1b10,stroke:#b8a160,stroke-width:1.5px,color:#e0d2a8;
+    classDef ledger fill:#11120c,stroke:#b4b27f,stroke-width:1px,color:#c9c79b;
 
     D1["Canonical Ingestion Draft"] --> E1["Generate Evidence Package"]
     E1 --> H1["Human Compliance Reviewer"]
@@ -114,9 +121,9 @@ $ canon approve --draft=".canon/drafts/owasp_llm_v2.json" \\
     technicalOverview: "The Compiler translates abstract legal invariants into low-level AST query pattern matchers. It runs static verification passes across target application source trees, detecting code-level vulnerability patterns before CI/CD deployment.",
     builtByLab: "Authored the .anchor Domain Specific Language (DSL) compiler and Tree-sitter query generator evaluating Python, Rust, and TypeScript AST nodes.",
     mermaidChart: `graph TD
-    classDef in fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8;
-    classDef comp fill:#111827,stroke:#6366f1,stroke-width:1.5px,color:#e5e5e5;
-    classDef out fill:#14532d,stroke:#22c55e,stroke-width:1px,color:#86efac;
+    classDef in fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad;
+    classDef comp fill:#14150e,stroke:#92965b,stroke-width:1.5px,color:#d6d7b2;
+    classDef out fill:#11120c,stroke:#b4b27f,stroke-width:1px,color:#c9c79b;
 
     A1["Approved Immutable Manifest"] --> C1["Anchor DSL Compiler"]
     C1 -->|1. Parse Rules DSL| C2["Resolve Cross-Jurisdiction Conflicts"]
@@ -153,9 +160,9 @@ $ anchor compile --manifest=".canon/approved/manifest_v6.json" \\
     technicalOverview: "Under ultra-low-latency financial or medical workloads (e.g. algorithmic market making or real-time patient data streams), standard interpreted rule checks add latency. AnchorJIT uses LLVM/Cranelift backends to compile hot policy evaluation trees into zero-overhead machine instructions.",
     builtByLab: "Engineered sub-millisecond PyO3 Rust AST evaluation kernel achieving <0.8ms inspection overhead over 1.8M lines/sec codebases.",
     mermaidChart: `graph TD
-    classDef in fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8;
-    classDef jit fill:#1e1b4b,stroke:#818cf8,stroke-width:1.5px,color:#c7d2fe;
-    classDef fast fill:#064e3b,stroke:#34d399,stroke-width:1px,color:#a7f3d0;
+    classDef in fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad;
+    classDef jit fill:#11120c,stroke:#92965b,stroke-width:1.5px,color:#dcdbb7;
+    classDef fast fill:#1d1d13,stroke:#74d7ff,stroke-width:1px,color:#c9c79b;
 
     P1["constitution.anchor Rules"] --> J1["AnchorJIT Optimizer"]
     J1 -->|Analyze Hot Execution Paths| J2["LLVM / Cranelift IR CodeGen"]
@@ -191,9 +198,9 @@ $ anchor-jit bench --policy="constitution.anchor" --workload="100k_transactions"
     technicalOverview: "The Enforce layer is the final line of defense. Utilizing the @anchor.guard decorator and PyO3 C-extension bindings, it intercepts model invocations before actions reach host operating systems, databases, or external network APIs.",
     builtByLab: "Shipped anchor-audit v6.0.1 on PyPI, complete with Diamond Cage WASM sandbox, FastAPI gate endpoints, and oversight.animuslab.dev zero-knowledge mission replay.",
     mermaidChart: `graph TD
-    classDef req fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8;
-    classDef gate fill:#7f1d1d,stroke:#ef4444,stroke-width:1.5px,color:#fca5a5;
-    classDef pass fill:#14532d,stroke:#22c55e,stroke-width:1px,color:#86efac;
+    classDef req fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad;
+    classDef gate fill:#2c0a0d,stroke:#cb5258,stroke-width:1.5px,color:#ebb0b2;
+    classDef pass fill:#11120c,stroke:#b4b27f,stroke-width:1px,color:#c9c79b;
 
     R1["Agent Tool Call Request"] --> G1["Anchor Runtime Interceptor"]
     G1 -->|1. Check Invariants| G2["Diamond Cage WASM Sandbox"]
@@ -252,120 +259,128 @@ export default async function CanonStepPage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex-1 max-w-5xl mx-auto px-6 py-24 w-full">
-        <Link
-          href="/canon"
-          className="text-xs uppercase tracking-widest text-neutral-500 hover:text-indigo-400 font-mono font-bold block mb-8 transition-colors"
-        >
-          ← Back to Canon Overview
-        </Link>
+      <main className="flex-1">
+        <div className="shell pt-8">
+          <Link
+            href="/canon"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-faint transition-colors hover:text-brass-300"
+          >
+            ← Canon overview
+          </Link>
+        </div>
 
-        <section className="space-y-12">
-          {/* HEADER */}
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 bg-indigo-950/40 border border-indigo-500/30 px-3 py-1 rounded-full text-[11px] font-mono font-bold text-indigo-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse" />
-              CANON PIPELINE // STEP {detail.stepNum}: {detail.title.toUpperCase()}
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white tracking-tight leading-tight">
-              {detail.subtitle}
-            </h1>
-          </div>
+        <PageHero
+          eyebrow={`Canon pipeline · Step ${detail.stepNum}`}
+          title={detail.subtitle}
+          lead={detail.desc}
+          meta={[
+            { label: "Step", value: `${detail.stepNum} / 05` },
+            { label: "Engine", value: "Canon" },
+            { label: "Stage", value: detail.title },
+          ]}
+        />
 
-          <p className="text-neutral-300 text-lg leading-relaxed max-w-3xl font-sans font-light">
-            {detail.desc}
-          </p>
-
-          {/* TECHNICAL OVERVIEW & LAB IMPLEMENTATION */}
-          <div className="grid md:grid-cols-2 gap-8 font-mono text-xs">
-            <div className="border border-neutral-900 bg-neutral-950/40 p-6 space-y-3 rounded-sm">
-              <span className="text-indigo-400 font-bold uppercase tracking-wider block">// Technical Architecture</span>
-              <p className="text-neutral-400 leading-relaxed font-sans text-sm">
+        <Section bordered tone="raised">
+          <div className="grid gap-px border border-line bg-line md:grid-cols-2">
+            <div className="bg-ink p-7 md:p-8">
+              <Eyebrow line={false}>Technical architecture</Eyebrow>
+              <p className="mt-4 text-sm leading-relaxed text-bone-dim/85">
                 {detail.technicalOverview}
               </p>
             </div>
-            <div className="border border-neutral-900 bg-neutral-950/40 p-6 space-y-3 rounded-sm">
-              <span className="text-emerald-400 font-bold uppercase tracking-wider block">// Implemented by AnimusLab</span>
-              <p className="text-neutral-400 leading-relaxed font-sans text-sm">
+            <div className="bg-ink p-7 md:p-8">
+              <Eyebrow line={false}>Implemented by AnimusLab</Eyebrow>
+              <p className="mt-4 text-sm leading-relaxed text-bone-dim/85">
                 {detail.builtByLab}
               </p>
             </div>
           </div>
+        </Section>
 
-          {/* MERMAID ARCHITECTURE DIAGRAM */}
-          <div className="border-t border-neutral-900 pt-10 space-y-4">
-            <h2 className="text-xs uppercase tracking-wider text-indigo-400 font-mono font-bold">
-              // Data Flow &amp; Process Execution Diagram
-            </h2>
-            <div className="border border-neutral-900 bg-[#080808]/40 p-6 rounded-sm">
-              <MermaidDiagram chart={detail.mermaidChart} label={`CANON_${detail.title.toUpperCase()}_DIAGRAM`} />
-            </div>
+        <Section bordered>
+          <div className="flex flex-col gap-3 border-b border-line pb-5 md:flex-row md:items-end md:justify-between">
+            <Eyebrow>Data flow & process execution diagram</Eyebrow>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+              CANON_{detail.title.toUpperCase()}_DIAGRAM
+            </span>
           </div>
-
-          {/* CLI / CODE EXAMPLE */}
-          <div className="border-t border-neutral-900 pt-10 space-y-4">
-            <h2 className="text-xs uppercase tracking-wider text-amber-400 font-mono font-bold">
-              // Live CLI &amp; Code Execution Example
-            </h2>
-            <pre className="p-6 border border-neutral-900 bg-black text-xs font-mono text-indigo-300/90 rounded-sm overflow-x-auto leading-relaxed">
-              <code>{detail.cliExample}</code>
-            </pre>
+          <div className="mt-8 border border-line bg-[#050603] p-5 md:p-7">
+            <MermaidDiagram
+              chart={detail.mermaidChart}
+              label={`CANON_${detail.title.toUpperCase()}_DIAGRAM`}
+            />
           </div>
+        </Section>
 
-          {/* DELIVERABLES */}
-          <div className="border-t border-neutral-900 pt-10 space-y-6">
-            <h2 className="text-xs uppercase tracking-wider text-indigo-400 font-mono font-bold">// Key Operational Deliverables</h2>
-            <ul className="space-y-4 font-mono text-sm text-neutral-400">
-              {detail.bullets.map((bullet, i) => {
-                const [title, desc] = bullet.split(": ");
-                return (
-                  <li key={i} className="flex gap-3 bg-neutral-950/20 border border-neutral-900/60 p-4 rounded-sm">
-                    <span className="text-indigo-400 font-bold">//</span>
-                    <span>
-                      <strong className="text-white">{title}:</strong> {desc}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+        <Section bordered tone="quiet">
+          <div className="flex flex-col gap-3 border-b border-line pb-5">
+            <Eyebrow>Live CLI & code execution example</Eyebrow>
           </div>
+          <pre className="mt-8 overflow-x-auto border border-line bg-[#050603] p-5 font-mono text-[12px] leading-relaxed text-brass-200 md:p-6">
+            <code>{detail.cliExample}</code>
+          </pre>
+        </Section>
 
-          {/* OPERATIONAL INVARIANTS */}
-          <div className="border-t border-neutral-900 pt-10 space-y-6">
-            <h2 className="text-xs uppercase tracking-wider text-emerald-400 font-mono font-bold">// Binding Operational Invariants</h2>
-            <div className="space-y-3 font-mono text-xs">
-              {detail.invariants.map((inv, idx) => (
-                <div key={idx} className="flex items-start gap-4 p-4 border border-neutral-900 bg-neutral-950/40 rounded-sm">
-                  <span className="h-6 w-6 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-bold text-[11px] shrink-0">
-                    {idx + 1}
+        <Section bordered>
+          <SectionHead
+            index="§ 04"
+            eyebrow="Key operational deliverables"
+            title="What this stage produces."
+          />
+          <ul className="mt-12 border-t border-line">
+            {detail.bullets.map((bullet, i) => {
+              const [title, desc] = bullet.split(": ");
+              return (
+                <li
+                  key={i}
+                  className="grid gap-3 border-b border-line py-5 md:grid-cols-[3.5rem_minmax(0,1fr)] md:gap-6"
+                >
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-brass-400">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-neutral-300 pt-0.5 leading-relaxed">{inv}</p>
-                </div>
-              ))}
-            </div>
+                  <p className="text-sm leading-relaxed text-muted">
+                    <strong className="font-medium text-bone">{title}:</strong>{" "}
+                    {desc}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+
+        <Section bordered tone="raised">
+          <SectionHead
+            index="§ 05"
+            eyebrow="Binding operational invariants"
+            title="What cannot be negotiated."
+          />
+          <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+            {detail.invariants.map((inv, idx) => (
+              <div key={idx} className="bg-ink p-7">
+                <span className="grid h-7 w-7 place-items-center border border-sage-500/40 font-mono text-[10px] text-sage-300">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-5 text-[13px] leading-relaxed text-bone-dim/85">
+                  {inv}
+                </p>
+              </div>
+            ))}
           </div>
 
-          {/* CTA */}
-          <div className="pt-10 flex flex-wrap gap-4 font-mono text-xs">
-            <Link
-              href="/canon"
-              className="bg-white text-black hover:bg-neutral-200 px-8 py-4 text-sm font-bold transition-all rounded-sm shadow-md"
-            >
-              Explore Full Canon Pipeline →
-            </Link>
-            <a
+          <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
+            <ButtonLink href="/canon">Canon pipeline</ButtonLink>
+            <ButtonLink
               href="https://github.com/AnimusLab/Anchor"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-neutral-800 hover:border-neutral-700 text-neutral-300 hover:text-white px-8 py-4 text-sm font-bold transition-all rounded-sm"
+              variant="secondary"
+              external
             >
-              Inspect Source on GitHub
-            </a>
+              Inspect source
+            </ButtonLink>
           </div>
-        </section>
+        </Section>
       </main>
 
       <Footer />

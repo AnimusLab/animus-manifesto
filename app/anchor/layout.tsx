@@ -1,9 +1,23 @@
-'use client';
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+
+const INTERNAL_LINKS = [
+  { name: "Overview", href: "/anchor" },
+  { name: "Manifesto", href: "/anchor/manifesto" },
+  { name: "Whitepaper", href: "/anchor/whitepaper" },
+  { name: "Architecture", href: "/anchor/architecture" },
+  { name: "Research", href: "/anchor/research" },
+  { name: "Roadmap", href: "/anchor/roadmap" },
+];
+
+const EXTERNAL_LINKS = [
+  { name: "Telemetry hub", href: "https://hub.animuslab.dev" },
+  { name: "Oversight portal", href: "https://oversight.animuslab.dev" },
+];
 
 export default function AnchorLayout({
   children,
@@ -12,118 +26,115 @@ export default function AnchorLayout({
 }) {
   const pathname = usePathname();
 
-  const navLinks = [
-    {
-      name: "Overview",
-      href: "/anchor",
-      active: pathname === "/anchor",
-    },
-    {
-      name: "Manifesto",
-      href: "/anchor/manifesto",
-      active: pathname === "/anchor/manifesto",
-    },
-    {
-      name: "Whitepaper",
-      href: "/anchor/whitepaper",
-      active: pathname === "/anchor/whitepaper",
-    },
-    {
-      name: "Architecture",
-      href: "/anchor/architecture",
-      active: pathname === "/anchor/architecture",
-    },
-    {
-      name: "Research",
-      href: "/anchor/research",
-      active: pathname === "/anchor/research",
-    },
-    {
-      name: "Roadmap",
-      href: "/anchor/roadmap",
-      active: pathname === "/anchor/roadmap",
-    },
-    {
-      name: "Enterprise System",
-      href: "/",
-      active: false,
-    },
-    {
-      name: "Telemetry Hub",
-      href: "https://hub.animuslab.dev",
-      active: false,
-    },
-    {
-      name: "Oversight Portal",
-      href: "https://oversight.animuslab.dev",
-      active: false,
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] flex flex-col antialiased">
-      {/* Global Header */}
+    <div className="flex min-h-screen flex-col">
       <Header />
 
-      <section className="px-4 sm:px-6 md:px-12 py-10 md:py-16 border-b border-neutral-900 bg-[#070707]/30">
-        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <span className="text-xs text-indigo-400 font-mono tracking-widest block uppercase">
-              // Flagship_Research_Product
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight break-words">
-              Anchor Governance Infrastructure by AnimusLab
-            </h1>
-            <p className="text-sm text-neutral-400 max-w-xl font-light leading-relaxed">
-              Deterministic runtime capability resolution, Abstract Syntax Tree validation, and isolation boundaries for autonomous systems.
+      {/* Product masthead */}
+      <div className="border-b border-line bg-[linear-gradient(120deg,rgba(146,150,91,0.1)_0%,rgba(8,9,7,0.2)_60%)]">
+        <div className="shell flex flex-col gap-5 py-7 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-brass-400">
+                Anchor / Governance engine
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-vermilion-300">
+                <span
+                  className="h-1 w-1 rounded-full bg-vermilion-500 shadow-[0_0_8px_rgba(159,32,40,0.8)]"
+                  aria-hidden
+                />
+                v6.0.1
+              </span>
+            </div>
+            <p className="display mt-3 text-2xl leading-tight text-bone md:text-3xl">
+              Anchor Governance Infrastructure
+            </p>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">
+              Deterministic runtime capability resolution, Abstract Syntax Tree
+              validation, and isolation boundaries for autonomous systems.
             </p>
           </div>
-          
-          <div className="flex flex-wrap items-center gap-3">
+
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href="https://pypi.org/project/anchor-audit/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono border border-emerald-500/40 bg-emerald-950/20 text-emerald-400 hover:bg-emerald-950/40 px-4 py-2 font-bold transition-colors rounded-sm flex items-center gap-1.5"
+              className="border border-sage-500/30 bg-sage-500/[0.06] px-3 py-2 font-mono text-[9.5px] uppercase tracking-[0.1em] text-sage-300 transition-colors hover:border-sage-500/60 hover:text-sage-200"
             >
-              <span>🛡️ PyPI // v6.0.1</span>
+              PyPI · v6.0.1 ↗
             </a>
             <a
               href="https://github.com/AnimusLab/Anchor"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono border border-neutral-800 hover:border-neutral-700 px-4 py-2 hover:text-white transition-colors"
+              className="border border-line-strong px-3 py-2 font-mono text-[9.5px] uppercase tracking-[0.1em] text-bone-dim transition-colors hover:border-brass-500/60 hover:text-brass-200"
             >
-              GitHub // v6.0.1
+              GitHub ↗
             </a>
           </div>
         </div>
-      </section>
+      </div>
 
-      <nav className="border-b border-neutral-900 bg-[#060606] sticky top-[80px] z-40">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-12 flex gap-5 md:gap-8 overflow-x-auto no-scrollbar py-4 text-[10px] sm:text-xs font-mono">
-          {navLinks.map((link) => (
+      {/* Sub-navigation */}
+      <nav
+        aria-label="Anchor sections"
+        className="sticky top-[104px] z-40 border-b border-line bg-ink"
+      >
+        <div className="shell">
+          <div className="no-scrollbar scroll-fade-x flex items-center gap-6 overflow-x-auto py-3.5">
+            {INTERNAL_LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+                    active
+                      ? "text-brass-300"
+                      : "text-muted hover:text-bone"
+                  }`}
+                >
+                  {link.name}
+                  {active && (
+                    <span
+                      className="absolute inset-x-0 -bottom-[0.92rem] h-[2px] bg-gradient-to-r from-transparent via-brass-400 to-transparent"
+                      aria-hidden
+                    />
+                  )}
+                </Link>
+              );
+            })}
+
+            <span
+              className="hidden h-3 w-px shrink-0 bg-line-strong md:block"
+              aria-hidden
+            />
+
             <Link
-              key={link.href}
-              href={link.href}
-              className={`uppercase tracking-wider transition-colors whitespace-nowrap ${
-                link.active
-                  ? "text-indigo-400 font-bold"
-                  : "text-neutral-500 hover:text-neutral-300"
-              }`}
+              href="/"
+              className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-faint transition-colors hover:text-bone-dim"
             >
-              {link.name}
+              Enterprise system
             </Link>
-          ))}
+
+            {EXTERNAL_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] text-faint transition-colors hover:text-bone-dim"
+              >
+                {link.name} ↗
+              </a>
+            ))}
+          </div>
         </div>
       </nav>
 
-      {/* Page Content */}
-      <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-12 py-10 md:py-16 min-w-0">
-        {children}
-      </main>
+      <main className="shell w-full flex-1 py-12 md:py-16">{children}</main>
 
-      {/* Global Footer */}
       <Footer />
     </div>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ArrowLink, Badge, Eyebrow } from "../../components/SiteUI";
 
 export const metadata: Metadata = {
   title: 'Roadmap | AnimusLab',
@@ -48,74 +48,67 @@ const ROADMAP_DATA: Milestone[] = [
     status: "long-term",
     description:
       "Integrating runtime boundaries, deterministic reasoning paths, and immutable audit logs into a unified framework for legally-compliant machine intelligence operating inside critical infrastructure.",
-  }
+  },
 ];
+
+const STATUS_TONE = {
+  active: "sage",
+  planned: "steel",
+  "long-term": "plum",
+} as const;
 
 export default function AnchorRoadmap() {
   return (
-    <div className="space-y-16 animate-fadeIn">
-      {/* SECTION HEADER */}
-      <div className="space-y-4">
-        <span className="text-xs text-neutral-500 font-mono uppercase tracking-widest">// Program_Roadmap</span>
-        <h3 className="text-2xl text-white font-semibold tracking-tight border-b border-neutral-900 pb-2">
-          Anchor Program & Institutional Timeline
-        </h3>
-        <p className="text-sm text-neutral-400 font-light leading-relaxed max-w-3xl">
-          Anchor represents Phase 1 of AnimusLab's security roadmap. Below is the structural schedule for integrating deterministic runtime boundaries into autonomous network agents, leading toward fully governable cognitive architectures.
+    <div className="space-y-16">
+      <section>
+        <Eyebrow>Program roadmap</Eyebrow>
+        <h1 className="display mt-6 max-w-4xl text-[clamp(2rem,3.4vw,3rem)]">
+          Anchor program & institutional timeline.
+        </h1>
+        <p className="mt-6 max-w-3xl text-[1.0625rem] leading-[1.85] text-bone-dim">
+          Anchor represents Phase 1 of AnimusLab&apos;s security roadmap. Below
+          is the structural schedule for integrating deterministic runtime
+          boundaries into autonomous network agents, leading toward fully
+          governable cognitive architectures.
         </p>
-      </div>
+      </section>
 
-      {/* ROADMAP TIMELINE GRID */}
-      <div className="relative border-l border-neutral-900 ml-4 pl-8 space-y-12">
+      <section className="border-t border-line pt-4">
         {ROADMAP_DATA.map((milestone) => (
-          <div key={milestone.year} className="relative group">
-            {/* Dot symbol on timeline */}
-            <div className="absolute -left-[37px] top-1.5 h-4 w-4 bg-[#050505] border border-neutral-800 rounded-full flex items-center justify-center group-hover:border-indigo-500 transition-colors">
-              {milestone.status === "active" && (
-                <div className="h-1.5 w-1.5 bg-indigo-400 rounded-full animate-pulse" />
-              )}
+          <article
+            key={milestone.year}
+            className="grid gap-4 border-b border-line py-8 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-10 md:py-10"
+          >
+            <div>
+              <span className="font-display text-3xl leading-none text-bone">
+                {milestone.year}
+              </span>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brass-400">
+                {milestone.program}
+              </p>
             </div>
 
-            {/* Timeline Item Content */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-3 font-mono">
-                <span className="text-xl font-bold text-white">{milestone.year}</span>
-                <span className="text-neutral-600">//</span>
-                <span className="text-xs uppercase tracking-widest text-indigo-400">
-                  {milestone.program}
-                </span>
-                <span
-                  className={`text-[8px] uppercase tracking-widest px-1.5 py-0.5 border rounded-sm font-bold ${
-                    milestone.status === "active"
-                      ? "border-indigo-900 bg-indigo-950/20 text-indigo-400"
-                      : milestone.status === "planned"
-                      ? "border-neutral-800 bg-neutral-900/10 text-neutral-400"
-                      : "border-neutral-900 bg-neutral-950/50 text-neutral-600"
-                  }`}
-                >
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="font-display text-xl leading-snug text-bone md:text-2xl">
+                  {milestone.subtitle}
+                </h3>
+                <Badge tone={STATUS_TONE[milestone.status]}>
                   {milestone.status}
-                </span>
+                </Badge>
               </div>
-
-              <h4 className="text-lg font-medium text-white tracking-tight">
-                {milestone.subtitle}
-              </h4>
-              <p className="text-sm text-neutral-400 leading-relaxed font-light max-w-2xl">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
                 {milestone.description}
               </p>
             </div>
-          </div>
+          </article>
         ))}
-      </div>
+      </section>
 
-      {/* CALL TO ACTION */}
-      <div className="pt-8 border-t border-neutral-900 text-left">
-        <Link 
-          href="/research-roadmap" 
-          className="inline-block text-xs font-mono text-indigo-400 hover:text-indigo-300 transition-colors"
-        >
-          [ VIEW FULL INSTITUTIONAL ROADMAP & OBJECTIVES ]
-        </Link>
+      <div className="border-t border-line pt-8">
+        <ArrowLink href="/research-roadmap">
+          Full institutional roadmap & objectives
+        </ArrowLink>
       </div>
     </div>
   );

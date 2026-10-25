@@ -1,130 +1,224 @@
-import type { Metadata } from 'next';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
+import type { Metadata } from "next";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import {
+  ArrowLink,
+  Badge,
+  ButtonLink,
+  Eyebrow,
+  PageHero,
+  Panel,
+  Section,
+  SectionHead,
+} from "../components/SiteUI";
 
 export const metadata: Metadata = {
-  title: 'For Institutions | AnimusLab',
+  title: "For Institutions | AnimusLab",
   alternates: {
-    canonical: '/institutions',
+    canonical: "/institutions",
   },
 };
 
+const CAPABILITIES = [
+  {
+    index: "01",
+    title: "Sovereign relay architecture",
+    body: "Raw prompts, responses, and agent actions never leave your infrastructure.",
+  },
+  {
+    index: "02",
+    title: "Cryptographic decision audit chain",
+    body: "Tamper-evident, hash-chained record of every decision and approval.",
+  },
+  {
+    index: "03",
+    title: "Regulatory polyglottism",
+    body: "One unified record satisfies EU AI Act, RBI, SEC, CFPA, FINOS, and other frameworks.",
+  },
+  {
+    index: "04",
+    title: "On-prem / air-gapped support",
+    body: "Full deployment flexibility for the most sensitive environments.",
+  },
+  {
+    index: "05",
+    title: "Sub-second enforcement",
+    body: "Suitable for high-frequency trading and real-time systems.",
+  },
+];
+
+const AUDIENCE = [
+  "Tier-1 investment banks and asset managers",
+  "Quantitative trading funds",
+  "Central banks and sovereign wealth funds",
+  "Regulated fintech platforms scaling agentic workflows",
+];
+
+const STATUS = [
+  "Technical preprint published on Zenodo",
+  "Open-source Python package available (pip install anchor-governance)",
+  "Active institutional outreach and technical evaluation program",
+];
+
 export default function InstitutionsPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
+
       <main className="flex-1">
-        <div className="max-w-4xl mx-auto px-6 py-24">
-          <div className="mb-16">
-            <div className="inline-block px-4 py-1.5 bg-indigo-950/50 border border-indigo-900/50 text-indigo-400 text-sm font-mono tracking-widest mb-6 font-bold">
-              FOR INSTITUTIONAL PARTNERS
-            </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-white mb-8">
-              Sovereign Intelligence<br />Infrastructure
-            </h1>
-            <p className="text-xl md:text-2xl text-neutral-400 max-w-2xl leading-relaxed">
-              Deterministic governance for agentic AI in high-stakes environments.
-            </p>
-          </div>
+        <PageHero
+          eyebrow="For institutional partners"
+          title="Sovereign intelligence infrastructure."
+          lead="Deterministic governance for agentic AI in high-stakes environments."
+          meta={[
+            { label: "Built for", value: "Regulated finance" },
+            { label: "Deployment", value: "On-prem / sovereign" },
+            { label: "Status", value: "Evaluation open" },
+          ]}
+          actions={
+            <>
+              <ButtonLink href="mailto:tan@animuslab.dev?subject=Anchor%20Institutional%20Review" external>
+                Request a review
+              </ButtonLink>
+              <ButtonLink href="/anchor" variant="secondary">
+                Anchor overview
+              </ButtonLink>
+            </>
+          }
+        />
 
-          <div className="space-y-12">
-            <div className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-semibold text-white">Verification Over Probabilistic Trust</h2>
-              <p className="text-neutral-300 leading-relaxed max-w-3xl">
-                As financial institutions, sovereign funds, and regulated enterprises increasingly deploy autonomous agents, the need for verifiable, auditable, and cryptographically enforceable governance has become critical. Anchor provides a production-ready runtime governance layer that gives institutions mathematical guarantees instead of probabilistic trust.
+        <Section bordered>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] lg:gap-20">
+            <div className="lg:sticky lg:top-32 lg:self-start">
+              <Eyebrow index="§ 01">The premise</Eyebrow>
+              <p className="display mt-6 text-[clamp(1.8rem,2.8vw,2.6rem)]">
+                Verification over probabilistic trust.
               </p>
             </div>
-
-            <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-white">Key Capabilities</h3>
-              <ul className="space-y-4 font-mono text-sm text-neutral-400">
-                <li className="flex gap-3">
-                  <span className="text-indigo-400 font-bold">//</span>
-                  <span><strong className="text-white">Sovereign Relay Architecture</strong> — Raw prompts, responses, and agent actions never leave your infrastructure.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-indigo-400 font-bold">//</span>
-                  <span><strong className="text-white">Cryptographic Decision Audit Chain</strong> — Tamper-evident, hash-chained record of every decision and approval.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-indigo-400 font-bold">//</span>
-                  <span><strong className="text-white">Regulatory Polyglottism</strong> — One unified record satisfies EU AI Act, RBI, SEC, CFPA, FINOS, and other frameworks.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-indigo-400 font-bold">//</span>
-                  <span><strong className="text-white">On-Prem / Air-Gapped Support</strong> — Full deployment flexibility for the most sensitive environments.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-indigo-400 font-bold">//</span>
-                  <span><strong className="text-white">Sub-second Enforcement</strong> — Suitable for high-frequency trading and real-time systems.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="space-y-6 border-t border-neutral-900 pt-10">
-              <h3 className="text-xl font-semibold text-white">Who This Is For</h3>
-              <ul className="space-y-3 font-mono text-sm text-neutral-400">
-                <li className="flex gap-3">
-                  <span className="text-neutral-600 font-bold">-</span>
-                  <span>Tier-1 Investment Banks and Asset Managers</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-neutral-600 font-bold">-</span>
-                  <span>Quantitative Trading Funds</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-neutral-600 font-bold">-</span>
-                  <span>Central Banks and Sovereign Wealth Funds</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-neutral-600 font-bold">-</span>
-                  <span>Regulated Fintech Platforms scaling agentic workflows</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="space-y-6 border-t border-neutral-900 pt-10">
-              <h3 className="text-xl font-semibold text-white">Current Status (June 2026)</h3>
-              <ul className="space-y-3 font-mono text-sm text-neutral-400">
-                <li className="flex gap-3">
-                  <span className="text-neutral-600 font-bold">-</span>
-                  <span>Technical preprint published on Zenodo</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-neutral-600 font-bold">-</span>
-                  <span>Open-source Python package available (pip install anchor-governance)</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-neutral-600 font-bold">-</span>
-                  <span>Active institutional outreach and technical evaluation program</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-20 p-8 md:p-10 border border-indigo-950 bg-[#07080c]/30 rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_0_20px_rgba(99,102,241,0.02)]">
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-[0.25em] text-indigo-400 font-mono font-bold block">
-                Direct Engagement
-              </span>
-              <h3 className="text-xl md:text-2xl text-white font-bold max-w-xl">
-                Interested in a governance assessment or research collaboration?
-              </h3>
-              <p className="text-sm text-neutral-400 max-w-xl">
-                Reach out directly to arrange a private technical reference walkthrough, governance review, or pilot.
+            <div className="max-w-2xl space-y-5 text-[1.0625rem] leading-[1.85] text-bone-dim">
+              <p>
+                As financial institutions, sovereign funds, and regulated
+                enterprises increasingly deploy autonomous agents, the need for
+                verifiable, auditable, and cryptographically enforceable
+                governance has become critical.
+              </p>
+              <p>
+                Anchor provides a production-ready runtime governance layer that
+                gives institutions mathematical guarantees instead of
+                probabilistic trust.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-              <a 
-                href="mailto:tan@animuslab.dev?subject=Anchor%20Institutional%20Review"
-                className="inline-block bg-white text-black hover:bg-neutral-100 hover:shadow-[0_0_25px_rgba(99,102,241,0.25)] px-6 py-3.5 text-sm font-bold transition-all rounded-sm shadow-lg shadow-black/20 text-center whitespace-nowrap"
+          </div>
+        </Section>
+
+        <Section bordered tone="raised">
+          <SectionHead
+            index="§ 02"
+            eyebrow="Key capabilities"
+            title="What the layer actually guarantees."
+            aside={<ArrowLink href="/anchor/architecture">Architecture</ArrowLink>}
+          />
+          <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {CAPABILITIES.map((capability) => (
+              <article
+                key={capability.index}
+                className="bg-ink px-7 py-9 transition-colors hover:bg-ink-3/70"
               >
-                Contact Us →
-              </a>
+                <span className="font-mono text-[10px] tracking-[0.16em] text-brass-400">
+                  {capability.index}
+                </span>
+                <h3 className="mt-6 font-display text-xl leading-snug text-bone">
+                  {capability.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {capability.body}
+                </p>
+              </article>
+            ))}
+            <article className="flex flex-col justify-between bg-ink px-7 py-9">
+              <div>
+                <Badge tone="sage">Evaluation</Badge>
+                <h3 className="mt-6 font-display text-xl leading-snug text-bone">
+                  Reference walkthrough
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  Private technical review, governance assessment, or scoped
+                  pilot with the founding team.
+                </p>
+              </div>
+              <div className="mt-6">
+                <ArrowLink href="/collaborate">Engagement tracks</ArrowLink>
+              </div>
+            </article>
+          </div>
+        </Section>
+
+        <Section bordered>
+          <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+            <div>
+              <Eyebrow index="§ 03">Who this is for</Eyebrow>
+              <ul className="mt-8 border-t border-line">
+                {AUDIENCE.map((item, i) => (
+                  <li
+                    key={item}
+                    className="flex items-baseline gap-5 border-b border-line py-4 text-[15px] text-bone-dim"
+                  >
+                    <span className="font-mono text-[10px] text-brass-400">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <Eyebrow index="§ 04">Current status</Eyebrow>
+              <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                As of June 2026
+              </p>
+              <ul className="mt-4 border-t border-line">
+                {STATUS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-baseline gap-4 border-b border-line py-4 text-[15px] text-bone-dim"
+                  >
+                    <span
+                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-sage-400"
+                      aria-hidden
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
+        </Section>
+
+        <Section bordered tone="quiet">
+          <Panel className="flex flex-col gap-8 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="max-w-xl">
+              <Eyebrow line={false}>Direct engagement</Eyebrow>
+              <h2 className="display mt-5 text-[clamp(1.6rem,2.6vw,2.3rem)]">
+                Interested in a governance assessment or research collaboration?
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Reach out directly to arrange a private technical reference
+                walkthrough, governance review, or pilot.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <ButtonLink href="mailto:tan@animuslab.dev?subject=Anchor%20Institutional%20Review" external>
+                Contact us
+              </ButtonLink>
+              <ButtonLink href="/cases" variant="secondary">
+                Case studies
+              </ButtonLink>
+            </div>
+          </Panel>
+        </Section>
       </main>
+
       <Footer />
     </div>
   );

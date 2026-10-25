@@ -9,11 +9,19 @@ import {
   DiamondCageDiagram,
   DecisionAuditChainDiagram,
 } from "../../components/DocDiagrams";
+import {
+  ArrowLink,
+  Badge,
+  ButtonLink,
+  Eyebrow,
+  MetaRow,
+  Panel,
+} from "../../components/SiteUI";
 
 export const metadata: Metadata = {
-  title: 'Whitepaper | AnimusLab',
+  title: "Whitepaper | AnimusLab",
   alternates: {
-    canonical: 'https://animuslab.dev/anchor/whitepaper',
+    canonical: "https://animuslab.dev/anchor/whitepaper",
   },
 };
 
@@ -25,111 +33,138 @@ export default function AnchorWhitepaper() {
 
   if (!paper) {
     return (
-      <div className="py-12 text-center text-neutral-500 font-mono">
-        Error: Anchor whitepaper source not found.
+      <div className="border border-line bg-ink-2/40 p-10 text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
+          Error · Anchor whitepaper source not found.
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-12 animate-fadeIn">
-      {/* HEADER METADATA */}
-      <header className="border-b border-neutral-900 pb-12 space-y-6">
-        <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
-          <span className="text-indigo-400 uppercase tracking-widest">// Technical_Whitepaper</span>
-          <span className="text-neutral-600">|</span>
-          <span className="text-neutral-500">ID: {paper.id}</span>
-          <span className="text-neutral-600">|</span>
-          <span className="text-emerald-400 font-bold">Kernel v6.0.1</span>
-        </div>
-        
-        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight">
-          {paper.title}
-        </h2>
+    <div>
+      {/* Masthead */}
+      <header className="pb-12 md:pb-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(250px,320px)] lg:items-end lg:gap-16">
+          <div className="reveal">
+            <Eyebrow>Anchor / Technical whitepaper</Eyebrow>
 
-        <div className="flex flex-wrap gap-x-8 gap-y-4 pt-4 text-sm">
-          <div>
-            <p className="text-neutral-500 font-mono text-xs uppercase">// Author</p>
-            <p className="text-neutral-300 font-medium mt-1">{paper.author}</p>
+            <h1 className="display mt-6 max-w-4xl text-[clamp(2.4rem,4.6vw,3.9rem)]">
+              {paper.title}
+            </h1>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em]">
+              <span className="text-faint">ID {paper.id}</span>
+              <span aria-hidden className="h-3 w-px bg-line-strong" />
+              <span className="text-sage-300">Kernel v6.0.1</span>
+              <span aria-hidden className="h-3 w-px bg-line-strong" />
+              <span className="text-faint">{paper.readingTime} min read</span>
+            </div>
+
+            {paper.excerpt && (
+              <p className="mt-8 max-w-3xl border-l border-brass-500 pl-6 font-display text-xl leading-relaxed text-bone-dim md:text-[1.4rem]">
+                {paper.excerpt}
+              </p>
+            )}
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <ButtonLink
+                href="/papers/AnimusLab_Anchor_SSRN_Paper.pdf"
+                external
+              >
+                Download SSRN PDF ↓
+              </ButtonLink>
+              <ArrowLink href="https://doi.org/10.5281/zenodo.19734724">
+                Zenodo DOI
+              </ArrowLink>
+            </div>
           </div>
-          <div>
-            <p className="text-neutral-500 font-mono text-xs uppercase">// Date</p>
-            <p className="text-neutral-300 font-medium mt-1">{paper.date}</p>
-          </div>
-          <div>
-            <p className="text-neutral-500 font-mono text-xs uppercase">// Reading_Time</p>
-            <p className="text-neutral-300 font-medium mt-1">{paper.readingTime} minutes</p>
-          </div>
-          <div>
-            <p className="text-neutral-500 font-mono text-xs uppercase">// SSRN_Preprint</p>
-            <a 
-              href="https://zenodo.org/records/19734724" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-indigo-400 hover:text-indigo-300 font-medium mt-1 block hover:underline"
-            >
-              SSRN Academic Repository →
-            </a>
-          </div>
-          <div>
-            <p className="text-neutral-500 font-mono text-xs uppercase">// Zenodo_DOI</p>
-            <a 
-              href="https://doi.org/10.5281/zenodo.19734724" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-emerald-400 hover:text-emerald-300 font-medium mt-1 block hover:underline"
-            >
-              10.5281/zenodo.19734724 →
-            </a>
-          </div>
-          <div>
-            <p className="text-neutral-500 font-mono text-xs uppercase">// Download_Paper</p>
-            <a 
-              href="/papers/AnimusLab_Anchor_SSRN_Paper.pdf" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-amber-400 hover:text-amber-300 font-medium mt-1 block hover:underline font-bold"
-            >
-              📄 Download SSRN PDF →
-            </a>
+
+          <div className="reveal reveal-2">
+            <Panel className="p-5 md:p-6">
+              <Eyebrow line={false}>Record</Eyebrow>
+              <div className="mt-3">
+                <MetaRow label="Author">{paper.author}</MetaRow>
+                <MetaRow label="Date">{paper.date}</MetaRow>
+                <MetaRow label="Reading">{paper.readingTime} minutes</MetaRow>
+                <MetaRow label="Preprint">
+                  <a
+                    href="https://zenodo.org/records/19734724"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brass-300 underline decoration-brass-500/40 underline-offset-4 hover:decoration-brass-300"
+                  >
+                    SSRN / Zenodo ↗
+                  </a>
+                </MetaRow>
+                <MetaRow label="DOI">
+                  <a
+                    href="https://doi.org/10.5281/zenodo.19734724"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sage-300 underline decoration-sage-500/40 underline-offset-4 hover:decoration-sage-300"
+                  >
+                    10.5281/zenodo.19734724 ↗
+                  </a>
+                </MetaRow>
+                <MetaRow label="PDF">
+                  <a
+                    href="/papers/AnimusLab_Anchor_SSRN_Paper.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ochre-300 underline decoration-ochre-500/40 underline-offset-4 hover:decoration-ochre-300"
+                  >
+                    Download ↗
+                  </a>
+                </MetaRow>
+              </div>
+              <div className="mt-5 border-t border-line pt-4">
+                <Badge tone="sage">Ed25519 sealed</Badge>
+              </div>
+            </Panel>
           </div>
         </div>
-
-        {paper.excerpt && (
-          <div className="mt-8 p-6 bg-[#080808]/40 border border-neutral-900 text-neutral-400 text-sm leading-relaxed max-w-[960px]">
-            <span className="text-xs text-neutral-500 font-mono block mb-2 uppercase">// Executive_Summary</span>
-            {paper.excerpt}
-          </div>
-        )}
       </header>
 
-      {/* PAPER READER BODY */}
-      <section className="grid grid-cols-1 gap-12">
-        <article className="institution-content font-light max-w-[960px] w-full min-w-0">
+      {/* Reader */}
+      <div className="grid gap-12 border-t border-line pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(180px,220px)] lg:gap-16">
+        <article className="institution-content w-full min-w-0 max-w-[860px]">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              // The paper title is already the page <h1>; skip the duplicate
+              // heading embedded at the top of the markdown source.
+              h1() {
+                return null;
+              },
               pre({ children }) {
                 return <>{children}</>;
               },
-              p({ node, children, ...props }) {
-                const firstChild = Array.isArray(children) ? children[0] : children;
-                const isMath = typeof firstChild === 'string' && firstChild.trim().startsWith('$$');
+              p({ children, ...props }) {
+                const firstChild = Array.isArray(children)
+                  ? children[0]
+                  : children;
+                const isMath =
+                  typeof firstChild === "string" &&
+                  firstChild.trim().startsWith("$$");
                 if (isMath) {
                   return (
-                    <div className="w-full overflow-x-auto no-scrollbar my-8 py-4 px-6 text-center bg-[#070707]/60 border border-neutral-900/60 rounded font-mono text-xs md:text-sm text-indigo-300/90 whitespace-nowrap">
+                    <div className="no-scrollbar scroll-fade-x my-8 w-full overflow-x-auto border border-line bg-ink-2/60 px-6 py-4 text-center font-mono text-xs whitespace-nowrap text-steel-300 md:text-sm">
                       {children}
                     </div>
                   );
                 }
                 return <p {...props}>{children}</p>;
               },
-              code({ node, className, children, ...props }) {
-                const matchArchitecture = /language-diagram-architecture/.exec(className || '');
-                const matchRelay = /language-diagram-relay/.exec(className || '');
-                const matchSandbox = /language-diagram-sandbox/.exec(className || '');
-                const matchChain = /language-diagram-chain/.exec(className || '');
-                const matchMermaid = /language-mermaid/.exec(className || '');
+              code({ className, children, ...props }) {
+                const matchArchitecture =
+                  /language-diagram-architecture/.exec(className || "");
+                const matchRelay =
+                  /language-diagram-relay/.exec(className || "");
+                const matchSandbox =
+                  /language-diagram-sandbox/.exec(className || "");
+                const matchChain = /language-diagram-chain/.exec(className || "");
+                const matchMermaid = /language-mermaid/.exec(className || "");
 
                 if (matchArchitecture) return <ArchitectureDiagram />;
                 if (matchRelay) return <SovereignRelayDiagram />;
@@ -138,19 +173,20 @@ export default function AnchorWhitepaper() {
 
                 if (matchMermaid) {
                   return (
-                    <div className="border border-neutral-900 bg-[#080808]/20 rounded-lg p-6 my-8">
+                    <div className="my-8 border border-line bg-ink-2/40 p-5 md:p-6">
                       <MermaidDiagram
-                        chart={String(children).replace(/\n$/, '')}
+                        chart={String(children).replace(/\n$/, "")}
                         label="MERMAID_CHART"
                       />
                     </div>
                   );
                 }
 
-                const isBlock = className || String(children).includes('\n');
+                const isBlock =
+                  className || String(children).includes("\n");
                 if (isBlock) {
                   return (
-                    <pre className="no-scrollbar overflow-x-auto my-8 p-6 bg-[#080808]/40 border border-neutral-900 rounded font-mono text-xs md:text-sm">
+                    <pre className="no-scrollbar my-8 overflow-x-auto border border-line bg-[#050603] p-5 font-mono text-xs md:p-6 md:text-[13px]">
                       <code className={className} {...props}>
                         {children}
                       </code>
@@ -163,22 +199,56 @@ export default function AnchorWhitepaper() {
                     {children}
                   </code>
                 );
-              }
+              },
             }}
           >
             {paper.content}
           </ReactMarkdown>
         </article>
 
-        {/* CITATION BOX */}
-        <section className="pt-12 border-t border-neutral-900 max-w-[960px]">
-          <p className="text-xs uppercase tracking-wider text-neutral-500 mb-4 font-mono">// Citation_Metadata</p>
-          <div className="p-6 bg-[#070707]/10 border border-neutral-900 text-xs font-mono text-neutral-400 leading-relaxed">
-            {paper.author}. ({paper.date}).<br />
-            <span className="italic text-white">"{paper.title}"</span>.<br />
-            AnimusLab Research. DOI: {paper.doi}
+        <aside className="order-first lg:order-none lg:sticky lg:top-32 lg:self-start">
+          <Eyebrow line={false}>Document</Eyebrow>
+          <div className="mt-4 border-t border-line pt-4">
+            {[
+              ["Class", "Technical whitepaper"],
+              ["Series", "Anchor / SSRN"],
+              ["Kernel", "v6.0.1"],
+              ["Status", "Published"],
+            ].map(([label, value]) => (
+              <div
+                key={label}
+                className="flex items-baseline justify-between gap-4 border-b border-line py-2.5 font-mono text-[10px] uppercase tracking-[0.1em]"
+              >
+                <span className="text-faint">{label}</span>
+                <span className="text-right text-bone-dim">{value}</span>
+              </div>
+            ))}
           </div>
-        </section>
+
+          <div className="mt-6">
+            <Badge tone="steel">Anchor v6.0.1</Badge>
+          </div>
+
+          <div className="mt-6 space-y-3">
+            <ArrowLink href="/anchor/research">Research archive</ArrowLink>
+            <div>
+              <ArrowLink href="/anchor/architecture">Architecture</ArrowLink>
+            </div>
+            <div>
+              <ArrowLink href="/anchor/manifesto">Manifesto</ArrowLink>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {/* Citation */}
+      <section className="mt-16 max-w-[860px] border-t border-line pt-10">
+        <Eyebrow line={false}>Citation metadata</Eyebrow>
+        <Panel className="mt-4 p-5 md:p-6">
+          <pre className="overflow-x-auto font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-bone-dim">
+            {`${paper.author}. (${paper.date}).\n"${paper.title}".\nAnimusLab Research. DOI: ${paper.doi}`}
+          </pre>
+        </Panel>
       </section>
     </div>
   );

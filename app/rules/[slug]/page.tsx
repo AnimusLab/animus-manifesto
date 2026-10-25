@@ -13,6 +13,13 @@ import {
   DiamondCageDiagram,
   DecisionAuditChainDiagram,
 } from "../../components/DocDiagrams";
+import {
+  Badge,
+  ButtonLink,
+  Eyebrow,
+  MetaRow,
+  Panel,
+} from "../../components/SiteUI";
 
 interface Props {
   params: Promise<{
@@ -45,75 +52,106 @@ export default async function RuleDetailPage({ params }: Props) {
   }
 
   const isProhibited = rule.category === "Prohibited Practice";
-  const themeColor = isProhibited ? "rose" : "indigo";
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex-1 max-w-5xl mx-auto px-6 py-24 w-full">
-        <Link
-          href="/rules"
-          className="text-xs uppercase tracking-widest text-neutral-500 hover:text-indigo-400 font-mono font-bold block mb-8 transition-colors"
-        >
-          ← Back to Statutory Rules Catalog
-        </Link>
+      <main className="flex-1">
+        <div className="shell pt-10">
+          <Link
+            href="/rules"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-faint transition-colors hover:text-brass-300"
+          >
+            ← Statutory rules catalog
+          </Link>
+        </div>
 
-        {/* HEADER METADATA */}
-        <header className="border-b border-neutral-900 pb-12 space-y-6">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-            <span
-              className={`px-3 py-1 border rounded-sm font-bold uppercase tracking-wider ${
-                isProhibited
-                  ? "border-rose-500/40 bg-rose-950/40 text-rose-400"
-                  : "border-indigo-500/40 bg-indigo-950/40 text-indigo-400"
-              }`}
-            >
-              {rule.category}
-            </span>
-            <span className="text-neutral-600">//</span>
-            <span className="text-neutral-400 font-bold">{rule.id}</span>
-            <span className="text-neutral-600">//</span>
-            <span className="text-neutral-500">{rule.jurisdiction}</span>
-          </div>
+        <header className="shell border-b border-line pb-12 pt-10 md:pb-16 md:pt-14">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+            <div className="reveal">
+              <div className="flex flex-wrap items-center gap-3">
+                <Badge tone={isProhibited ? "vermilion" : "brass"}>
+                  {rule.category}
+                </Badge>
+                <span className="font-mono text-[10px] tracking-[0.12em] text-faint">
+                  {rule.id}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                  · {rule.jurisdiction}
+                </span>
+              </div>
 
-          <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
-            {rule.title}
-          </h1>
+              <h1 className="display mt-6 max-w-4xl text-[clamp(2.1rem,4.2vw,3.6rem)]">
+                {rule.title}
+              </h1>
 
-          <div className="grid md:grid-cols-3 gap-4 pt-4 font-mono text-xs">
-            <div className="border border-neutral-900 bg-neutral-950/40 p-4 space-y-1">
-              <span className="text-neutral-500 block uppercase">// Statutory Reference</span>
-              <span className="text-white font-bold text-xs">{rule.statuteRef}</span>
+              {rule.excerpt && (
+                <p className="mt-6 max-w-2xl text-base leading-relaxed text-bone-dim/85">
+                  {rule.excerpt}
+                </p>
+              )}
             </div>
-            <div className="border border-neutral-900 bg-neutral-950/40 p-4 space-y-1">
-              <span className="text-neutral-500 block uppercase">// Enforcement Severity</span>
-              <span className={isProhibited ? "text-rose-400 font-bold" : "text-indigo-400 font-bold"}>
-                {rule.severity}
-              </span>
-            </div>
-            <div className="border border-neutral-900 bg-neutral-950/40 p-4 space-y-1">
-              <span className="text-neutral-500 block uppercase">// Mitigation Action</span>
-              <span className="text-emerald-400 font-bold">{rule.mitigationAction}</span>
-            </div>
+
+            <aside className="reveal reveal-2">
+              <Panel className="p-6">
+                <Eyebrow line={false}>Rule record</Eyebrow>
+                <div className="mt-4">
+                  <MetaRow label="Statutory ref">{rule.statuteRef}</MetaRow>
+                  <MetaRow label="Severity">
+                    <span
+                      className={
+                        isProhibited ? "text-vermilion-300" : "text-brass-300"
+                      }
+                    >
+                      {rule.severity}
+                    </span>
+                  </MetaRow>
+                  <MetaRow label="Mitigation">
+                    <span className="font-mono text-[11px] text-sage-300">
+                      {rule.mitigationAction}
+                    </span>
+                  </MetaRow>
+                  <MetaRow label="Jurisdiction">{rule.jurisdiction}</MetaRow>
+                  {rule.tags?.length > 0 && (
+                    <MetaRow label="Tags">
+                      <span className="flex flex-wrap justify-end gap-1.5">
+                        {rule.tags.map((tag) => (
+                          <Badge key={tag}>{tag}</Badge>
+                        ))}
+                      </span>
+                    </MetaRow>
+                  )}
+                </div>
+              </Panel>
+            </aside>
           </div>
         </header>
 
-        {/* MARKDOWN CONTENT READER */}
-        <section className="py-12">
-          <article className="institution-content font-light max-w-none w-full">
+        <div className="shell py-12 md:py-16">
+          <article className="institution-content max-w-none">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
+                // The page hero owns the <h1>; the document title in the
+                // markdown becomes the opening section heading.
+                h1({ children }) {
+                  return <h2 style={{ marginTop: 0 }}>{children}</h2>;
+                },
                 pre({ children }) {
                   return <>{children}</>;
                 },
-                code({ node, className, children, ...props }) {
-                  const matchArchitecture = /language-diagram-architecture/.exec(className || "");
-                  const matchRelay = /language-diagram-relay/.exec(className || "");
-                  const matchSandbox = /language-diagram-sandbox/.exec(className || "");
-                  const matchChain = /language-diagram-chain/.exec(className || "");
-                  const matchMermaid = /language-mermaid/.exec(className || "");
+                code({ className, children, ...props }) {
+                  const matchArchitecture =
+                    /language-diagram-architecture/.exec(className || "");
+                  const matchRelay =
+                    /language-diagram-relay/.exec(className || "");
+                  const matchSandbox =
+                    /language-diagram-sandbox/.exec(className || "");
+                  const matchChain =
+                    /language-diagram-chain/.exec(className || "");
+                  const matchMermaid =
+                    /language-mermaid/.exec(className || "");
 
                   if (matchArchitecture) return <ArchitectureDiagram />;
                   if (matchRelay) return <SovereignRelayDiagram />;
@@ -122,7 +160,7 @@ export default async function RuleDetailPage({ params }: Props) {
 
                   if (matchMermaid) {
                     return (
-                      <div className="border border-neutral-900 bg-[#080808]/20 rounded-lg p-6 my-8">
+                      <div className="my-8 border border-line bg-[#050603] p-5 md:p-6">
                         <MermaidDiagram
                           chart={String(children).replace(/\n$/, "")}
                           label="MERMAID_RULE_DIAGRAM"
@@ -131,10 +169,11 @@ export default async function RuleDetailPage({ params }: Props) {
                     );
                   }
 
-                  const isBlock = className || String(children).includes("\n");
+                  const isBlock =
+                    className || String(children).includes("\n");
                   if (isBlock) {
                     return (
-                      <pre className="no-scrollbar overflow-x-auto my-8 p-6 bg-black border border-neutral-900 rounded font-mono text-xs md:text-sm text-indigo-300">
+                      <pre className="no-scrollbar my-8 overflow-x-auto border border-line bg-[#050603] p-5 font-mono text-[12.5px] leading-relaxed text-brass-200 md:p-6">
                         <code className={className} {...props}>
                           {children}
                         </code>
@@ -143,7 +182,10 @@ export default async function RuleDetailPage({ params }: Props) {
                   }
 
                   return (
-                    <code className="bg-neutral-900 text-indigo-300 px-1.5 py-0.5 rounded text-xs font-mono" {...props}>
+                    <code
+                      className="border border-brass-500/15 bg-brass-500/[0.08] px-1.5 py-0.5 font-mono text-[0.86em] text-brass-200"
+                      {...props}
+                    >
                       {children}
                     </code>
                   );
@@ -153,25 +195,19 @@ export default async function RuleDetailPage({ params }: Props) {
               {rule.content}
             </ReactMarkdown>
           </article>
-        </section>
 
-        {/* BOTTOM NAVIGATION CTA */}
-        <footer className="pt-12 border-t border-neutral-900 flex flex-wrap gap-4 font-mono text-xs">
-          <Link
-            href="/rules"
-            className="bg-white text-black hover:bg-neutral-200 px-6 py-3 font-bold transition-all rounded-sm shadow-md"
-          >
-            ← Back to Rules Catalog
-          </Link>
-          <a
-            href="https://github.com/AnimusLab/Anchor/tree/main/governance"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-neutral-800 hover:border-neutral-700 text-neutral-300 hover:text-white px-6 py-3 font-bold transition-all rounded-sm"
-          >
-            View .anchor Rule DSL Repository →
-          </a>
-        </footer>
+          <footer className="mt-14 flex flex-wrap gap-3 border-t border-line pt-8">
+            <ButtonLink href="/rules" variant="secondary">
+              ← Rules catalog
+            </ButtonLink>
+            <ButtonLink
+              href="https://github.com/AnimusLab/Anchor/tree/main/governance"
+              external
+            >
+              .anchor rule DSL
+            </ButtonLink>
+          </footer>
+        </div>
       </main>
 
       <Footer />

@@ -13,26 +13,26 @@ export default function SovereignBoundary() {
   }, []);
 
   return (
-    <div className="relative border border-gray-800 rounded-xl overflow-hidden bg-[#050505] p-6 md:p-8 mt-12 mb-20 animate-fadeIn">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
-      
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        
-        {/* Visual Map Column */}
-        <div className="relative w-full aspect-[4/3] max-w-sm mx-auto border border-gray-800 rounded-lg bg-[#080808] overflow-hidden shadow-2xl">
-          
-          {/* Animated SVG Layer */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 300">
-            <path 
-              d="M 80 220 L 320 80" 
-              stroke="rgba(59, 130, 246, 0.2)" 
-              strokeWidth="2" 
-              strokeDasharray="6 4"
+    <div className="relative mt-12 mb-20 animate-fadeIn overflow-hidden border border-line bg-ink-2/40 p-6 md:p-9">
+      <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-brass-500/40 to-transparent" />
+
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+
+        {/* Visual map */}
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-sm overflow-hidden border border-line bg-ink">
+
+          {/* Animated SVG layer */}
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 400 300">
+            <path
+              d="M 80 220 L 320 80"
+              stroke="rgba(146, 150, 91, 0.35)"
+              strokeWidth="1"
+              strokeDasharray="5 5"
             />
             {/* Animated packet */}
-            <circle 
-              r="4" 
-              fill="#60a5fa"
+            <circle
+              r="3"
+              fill="#9f2028"
               cx={80 + (240 * animationPhase / 100)}
               cy={220 - (140 * animationPhase / 100)}
             >
@@ -40,68 +40,75 @@ export default function SovereignBoundary() {
             </circle>
           </svg>
 
-          {/* Top Right Endpoint: HUB */}
-          <div className="absolute top-4 right-4 w-32 p-3 border border-blue-900/50 bg-blue-950/20 rounded backdrop-blur-sm text-center">
-            <div className="text-[10px] text-blue-400 font-mono font-bold tracking-widest uppercase">Cloud Hub</div>
-            <div className="text-[8px] text-blue-300/40 font-mono mt-1">Neon Postgres</div>
-            <div className="text-[8px] text-blue-500/60 font-mono italic mt-1 uppercase">Metadata Only</div>
+          {/* Hub endpoint */}
+          <div className="absolute right-4 top-4 w-32 border border-steel-500/30 bg-steel-500/[0.06] p-3 text-center">
+            <div className="font-mono text-[9.5px] font-medium uppercase tracking-[0.12em] text-steel-300">Cloud Hub</div>
+            <div className="mt-1 font-mono text-[8px] text-faint">Neon Postgres</div>
+            <div className="mt-1 font-mono text-[8px] uppercase tracking-[0.08em] text-steel-500">Metadata only</div>
           </div>
 
-          {/* Bottom Left Endpoint: SPOKE */}
-          <div className="absolute bottom-4 left-4 w-32 p-3 border border-green-900/50 bg-green-950/20 rounded backdrop-blur-sm text-center">
-            <div className="text-[10px] text-green-400 font-mono font-bold tracking-widest uppercase">Spoke Node</div>
-            <div className="text-[8px] text-green-300/40 font-mono mt-1">Local SQLite</div>
-            <div className="text-[8px] text-green-500/60 font-mono italic mt-1 uppercase">Forensic Data</div>
+          {/* Spoke endpoint */}
+          <div className="absolute bottom-4 left-4 w-32 border border-sage-500/30 bg-sage-500/[0.06] p-3 text-center">
+            <div className="font-mono text-[9.5px] font-medium uppercase tracking-[0.12em] text-sage-300">Spoke Node</div>
+            <div className="mt-1 font-mono text-[8px] text-faint">Local SQLite</div>
+            <div className="mt-1 font-mono text-[8px] uppercase tracking-[0.08em] text-sage-500">Forensic data</div>
           </div>
 
-          {/* Legend: Centered Bottom */}
-          <div className="absolute bottom-4 right-4 flex flex-col gap-1 text-[8px] font-mono text-gray-500 bg-black/40 px-2 py-1 rounded">
+          {/* Legend */}
+          <div className="absolute bottom-4 right-4 flex flex-col gap-1 border border-line bg-ink/80 px-2 py-1.5 font-mono text-[8px] text-muted">
             <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              <span>Sovereign Relay</span>
+              <span className="h-1 w-1 rounded-full bg-brass-400" />
+              <span>Sovereign relay</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-              <span>Local Vault</span>
+              <span className="h-1 w-1 rounded-full bg-sage-400" />
+              <span>Local vault</span>
             </div>
           </div>
         </div>
 
-        {/* Text Content Column */}
-        <div className="space-y-6">
+        {/* Text column */}
+        <div className="space-y-7">
           <div>
-            <h2 className="text-2xl font-bold text-white mb-2 leading-tight">Data Sovereignty by Design</h2>
-            <p className="text-sm text-gray-400 font-mono leading-relaxed">
-              Anchor utilizes a <span className="text-blue-400">Decentralized Governance Topology</span> where high-sensitivity forensic data never leaves your infrastructure boundaries via REST or standard telemetry paths.
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-brass-400">
+              Boundary model
+            </p>
+            <h2 className="display mt-3 text-3xl leading-tight text-bone">
+              Data sovereignty by design.
+            </h2>
+            <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
+              Anchor utilizes a <span className="text-steel-300">Decentralized Governance Topology</span> where
+              high-sensitivity forensic data never leaves your infrastructure
+              boundaries via REST or standard telemetry paths.
             </p>
           </div>
 
-          <div className="space-y-4">
-            <div className="flex gap-4 p-4 border border-gray-900 rounded bg-[#080808]/50">
-              <div className="text-blue-500 text-xl font-bold font-mono">01</div>
+          <div className="space-y-px border border-line bg-line">
+            <div className="flex gap-4 bg-ink p-4">
+              <div className="font-mono text-sm text-brass-400">01</div>
               <div>
-                <div className="text-xs font-bold text-gray-200 tracking-widest uppercase mb-1">Cryptographic Header Tossing</div>
-                <p className="text-[11px] text-gray-500 font-mono leading-normal">
+                <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-bone">Cryptographic header tossing</div>
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
                   Spoke nodes transmit only ~200 bytes of metadata (chain hashes and compliance flags) to the central Hub.
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-4 p-4 border border-gray-900 rounded bg-[#080808]/50">
-              <div className="text-green-500 text-xl font-bold font-mono">02</div>
+            <div className="flex gap-4 bg-ink p-4">
+              <div className="font-mono text-sm text-sage-400">02</div>
               <div>
-                <div className="text-xs font-bold text-gray-200 tracking-widest uppercase mb-1">Local Spoke Storage</div>
-                <p className="text-[11px] text-gray-500 font-mono leading-normal">
+                <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-bone">Local spoke storage</div>
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
                   Raw prompts, RAG hits, and tool outputs are stored in a project-local SQLite database. Your data is isolated per-entity.
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-4 p-4 border border-gray-900 rounded bg-[#080808]/50">
-              <div className="text-cyan-500 text-xl font-bold font-mono">03</div>
+            <div className="flex gap-4 bg-ink p-4">
+              <div className="font-mono text-sm text-steel-400">03</div>
               <div>
-                <div className="text-xs font-bold text-gray-200 tracking-widest uppercase mb-1">On-Demand Forensic Relay</div>
-                <p className="text-[11px] text-gray-500 font-mono leading-normal">
+                <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-bone">On-demand forensic relay</div>
+                <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
                   Auditors request forensic access via the Sovereign Relay Protocol. Data is AES-256-GCM encrypted at the edge before transit.
                 </p>
               </div>

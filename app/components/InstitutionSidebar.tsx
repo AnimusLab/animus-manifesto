@@ -18,63 +18,42 @@ export default function InstitutionSidebar({
   tags,
 }: InstitutionSidebarProps) {
   return (
-    <aside className="w-full lg:w-[260px] shrink-0">
-
+    <aside className="w-full shrink-0 lg:w-[260px]">
       <div className="sticky top-32">
-
-        <p className="text-xs tracking-[0.25em] text-neutral-600 uppercase mb-8">
+        <p className="mb-8 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
           {id}
         </p>
 
         <div className="space-y-8">
-
           {author && (
             <div>
-              <p className="institution-meta-label">
-                Author
-              </p>
-
-              <p className="text-white">
-                {author}
-              </p>
+              <p className="institution-meta-label">Author</p>
+              <p className="text-bone">{author}</p>
             </div>
           )}
 
           {date && (
             <div>
-              <p className="institution-meta-label">
-                Published
-              </p>
-
-              <p className="text-white">
-                {date}
-              </p>
+              <p className="institution-meta-label">Published</p>
+              <p className="text-bone">{date}</p>
             </div>
           )}
 
           {doi && (
             <div>
-              <p className="institution-meta-label">
-                DOI
-              </p>
-
-              <p className="text-sm break-all text-neutral-300">
-                {doi}
-              </p>
+              <p className="institution-meta-label">DOI</p>
+              <p className="break-all font-mono text-[11.5px] text-bone-dim">{doi}</p>
             </div>
           )}
 
           {tags && tags.length > 0 && (
             <div>
-              <p className="institution-meta-label">
-                Topics
-              </p>
-
-              <div className="flex flex-wrap gap-2 mt-3">
+              <p className="institution-meta-label">Topics</p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="border border-neutral-800 px-2 py-1 text-xs text-neutral-400"
+                    className="border border-line px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted"
                   >
                     {tag}
                   </span>
@@ -83,40 +62,38 @@ export default function InstitutionSidebar({
             </div>
           )}
 
-          <div>
-            <p className="institution-meta-label">
-              Resources
-            </p>
+          {(pdf || github) && (
+            <div>
+              <p className="institution-meta-label">Resources</p>
+              <div className="mt-3 flex flex-col gap-2.5">
+                {pdf && (
+                  <a
+                    href={pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-arrow"
+                  >
+                    PDF
+                    <span aria-hidden className="text-brass-400">↗</span>
+                  </a>
+                )}
 
-            <div className="flex flex-col gap-3 mt-3">
-
-              {pdf && (
-                <a
-                  href={pdf}
-                  target="_blank"
-                  className="institution-link"
-                >
-                  PDF
-                </a>
-              )}
-
-              {github && (
-                <a
-                  href={github}
-                  target="_blank"
-                  className="institution-link"
-                >
-                  GitHub
-                </a>
-              )}
-
+                {github && (
+                  <a
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-arrow"
+                  >
+                    GitHub
+                    <span aria-hidden className="text-brass-400">↗</span>
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-
+          )}
         </div>
-
       </div>
-
     </aside>
   );
 }

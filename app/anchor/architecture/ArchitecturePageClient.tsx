@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import MermaidDiagram from '../../components/MermaidDiagram';
-import SovereignBoundary from '../../components/SovereignBoundary';
+import React from "react";
+import MermaidDiagram from "../../components/MermaidDiagram";
+import SovereignBoundary from "../../components/SovereignBoundary";
+import { Badge, Eyebrow, Panel } from "../../components/SiteUI";
 
 const CHART_SYSTEM_OVERVIEW = `
 graph TB
@@ -66,50 +67,61 @@ graph TB
 
 export default function AnchorArchitecture() {
   return (
-    <div className="space-y-16 animate-fadeIn">
-      {/* SECTION HEADER */}
-      <div className="space-y-4">
-        <span className="text-xs text-neutral-500 font-mono uppercase tracking-widest">// System_Architecture</span>
-        <h3 className="text-2xl text-white font-semibold tracking-tight border-b border-neutral-900 pb-2">
-          Sovereign Telemetry & Network Topology
-        </h3>
-        <p className="text-sm text-neutral-400 font-light leading-relaxed max-w-3xl">
-          Anchor uses a decoupled, three-tier architecture designed to keep high-sensitivity application data, source code, and developer context within the enterprise boundary (the Spoke Node) while transmitting cryptographic compliance digests upstream to the regulatory Hub Node.
+    <div className="space-y-16">
+      <section>
+        <Eyebrow>System architecture</Eyebrow>
+        <h1 className="display mt-6 max-w-4xl text-[clamp(2rem,3.4vw,3rem)]">
+          Sovereign telemetry & network topology.
+        </h1>
+        <p className="mt-6 max-w-3xl text-[1.0625rem] leading-[1.85] text-bone-dim">
+          Anchor uses a decoupled, three-tier architecture designed to keep
+          high-sensitivity application data, source code, and developer context
+          within the enterprise boundary (the Spoke Node) while transmitting
+          cryptographic compliance digests upstream to the regulatory Hub Node.
         </p>
-      </div>
-
-      {/* SOVEREIGN TELEMETRY INTERACTIVE MODEL */}
-      <section className="space-y-4">
-        <h4 className="text-sm font-bold text-white font-mono uppercase tracking-wider">// Interactive Boundary Telemetry</h4>
-        <p className="text-xs text-neutral-400 font-light">
-          Interact with the telemetry cell simulator below to inspect how sensitive parameters are isolated on-premises, and only temporal compliance hashes are relayed to central ledgers.
-        </p>
-        <SovereignBoundary />
       </section>
 
-      {/* MERMAID SYSTEM FLOWCHARTS */}
-      <section className="space-y-12 pt-8 border-t border-neutral-900">
-        <h4 className="text-sm font-bold text-white font-mono uppercase tracking-wider">// Structural Flow Diagrams</h4>
-        
-        <div className="space-y-12">
-          {/* Chart 1 */}
-          <div className="space-y-4">
-            <span className="text-[10px] text-neutral-500 font-mono uppercase block">
-              // Figure 1.0 - Decoupled Package & Mesh Topology
-            </span>
-            <div className="border border-neutral-900 bg-[#080808]/20 rounded-lg p-6">
-              <MermaidDiagram chart={CHART_SYSTEM_OVERVIEW} label="DECOUPLED_MESH" />
-            </div>
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+          <Eyebrow>Interactive boundary telemetry</Eyebrow>
+          <Badge tone="sage">Live model</Badge>
+        </div>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
+          Interact with the telemetry cell simulator below to inspect how
+          sensitive parameters are isolated on-premises, and only temporal
+          compliance hashes are relayed to central ledgers.
+        </p>
+        <div className="mt-8">
+          <SovereignBoundary />
+        </div>
+      </section>
+
+      <section className="border-t border-line pt-10">
+        <Eyebrow>Structural flow diagrams</Eyebrow>
+
+        <div className="mt-8 space-y-10">
+          <div>
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              Figure 1.0 — Decoupled package & mesh topology
+            </p>
+            <Panel className="bg-[#050603] p-5 md:p-6">
+              <MermaidDiagram
+                chart={CHART_SYSTEM_OVERVIEW}
+                label="DECOUPLED_MESH"
+              />
+            </Panel>
           </div>
 
-          {/* Chart 2 */}
-          <div className="space-y-4 pt-6 border-t border-neutral-900/40">
-            <span className="text-[10px] text-neutral-500 font-mono uppercase block">
-              // Figure 2.0 - Global Zero-Knowledge Telemetry Route
-            </span>
-            <div className="border border-neutral-900 bg-[#080808]/20 rounded-lg p-6">
-              <MermaidDiagram chart={CHART_GLOBAL_TOPOLOGY} label="GLOBAL_TELEMETRY" />
-            </div>
+          <div className="border-t border-line pt-10">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              Figure 2.0 — Global zero-knowledge telemetry route
+            </p>
+            <Panel className="bg-[#050603] p-5 md:p-6">
+              <MermaidDiagram
+                chart={CHART_GLOBAL_TOPOLOGY}
+                label="GLOBAL_TELEMETRY"
+              />
+            </Panel>
           </div>
         </div>
       </section>

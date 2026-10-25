@@ -27,17 +27,19 @@ export async function POST(request: Request) {
     const violations: EvalViolation[] = [];
 
     // Parse TOML rules from policy
-    const rules: Array<{
+    interface ParsedRule {
       id: string;
-      name: string;
-      severity: string;
+      name?: string;
+      severity?: string;
       blockedModules?: string[];
       pattern?: string;
       action?: string;
       mitigation?: string;
-    }> = [];
+    }
 
-    let currentRule: any = null;
+    const rules: ParsedRule[] = [];
+
+    let currentRule: ParsedRule | null = null;
     policyLines.forEach((line: string) => {
       const trimmed = line.trim();
       if (trimmed.startsWith('rule_id =') || trimmed.startsWith('id =')) {
@@ -110,7 +112,7 @@ export async function POST(request: Request) {
               });
               logs.push(`${timestamp()} [VIOLATION] Line ${lineNum}: AST pattern matched ${rule.id}.`);
             }
-          } catch (e) {
+          } catch {
             // Ignore invalid rx
           }
         }
@@ -210,9 +212,10 @@ export async function POST(request: Request) {
       violations,
       logs,
     });
-  } catch (err: any) {
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Internal evaluation error';
     return NextResponse.json(
-      { error: err.message || 'Internal evaluation error' },
+      { error: message },
       { status: 500 }
     );
   }

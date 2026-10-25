@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ProgramsPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
 
       <main className="flex-1">

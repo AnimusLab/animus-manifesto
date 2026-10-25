@@ -1,104 +1,141 @@
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { Badge, PageHero, Section } from "../components/SiteUI";
 
 export const metadata: Metadata = {
   title: "Development Log | AnimusLab",
-  description: "A transparent, chronological record of institutional progress, research releases, regulatory contributions, and infrastructure milestones.",
+  description:
+    "A transparent, chronological record of institutional progress, research releases, regulatory contributions, and infrastructure milestones.",
   alternates: {
     canonical: "/log",
   },
 };
 
-export default function LogPage() {
-  const timeline = [
-    {
-      date: "August 9, 2026",
-      title: "anchor-audit v6.0.1 Published to PyPI",
-      desc: "Production release of the core deterministic governance kernel (PyPI package: anchor-audit). Includes Rust PyO3 AST scanner, Click CLI suite (init, check, verify-sync, drift, sync, heal), and @anchor.guard decorator runtime interception."
-    },
-    {
-      date: "August 9, 2026",
-      title: "Sovereign Control Plane Portals Deployed",
-      desc: "Stood up multi-tenant subdomain portals: admin.animuslab.dev (Node Whitelist Cockpit), hub.animuslab.dev (Real-Time Violation Stream), and oversight.animuslab.dev (Gated Mission Replay Engine with Zero-Knowledge file path redaction)."
-    },
-    {
-      date: "June 30, 2026",
-      title: "Canon v0.1.0 Released",
-      desc: "First production version of the governance knowledge integrity engine. Includes SHA-256 state tracking, evidence package generation, and append-only ledger functionality."
-    },
-    {
-      date: "June 25, 2026",
-      title: "Financial Stability Board Consultation Response Submitted",
-      desc: "Formal submission regarding deterministic runtime governance requirements for AI systems in systemic financial infrastructure."
-    },
-    {
-      date: "June 18, 2026",
-      title: "Anchor Governance Mappings Expanded",
-      desc: "Added comprehensive AST rule sets for OWASP Top 10, enabling stricter compile-time verification."
-    },
-    {
-      date: "May 2026",
-      title: "Knight Capital Case Study Published",
-      desc: "Detailed forensic modeling of authority overreach using historical incident data to test runtime containment boundaries."
-    },
-    {
-      date: "April 2026",
-      title: "Anchor Preprint Published on Zenodo",
-      desc: "Released the foundational paper: \"Anchor: A Federated Governance Engine for Agentic Systems.\""
-    },
-    {
-      date: "March 2026",
-      title: "AnimusLab Constitution v1.0 Finalized",
-      desc: "Established the institutional charter defining principles of truth over optics, evidence supremacy, and long-term continuity."
-    }
-  ];
+const TIMELINE = [
+  {
+    date: "August 9, 2026",
+    year: "2026",
+    tag: "Release",
+    title: "anchor-audit v6.0.1 published to PyPI",
+    desc: "Production release of the core deterministic governance kernel (PyPI package: anchor-audit). Includes Rust PyO3 AST scanner, Click CLI suite (init, check, verify-sync, drift, sync, heal), and @anchor.guard decorator runtime interception.",
+  },
+  {
+    date: "August 9, 2026",
+    year: "2026",
+    tag: "Infrastructure",
+    title: "Sovereign control plane portals deployed",
+    desc: "Stood up multi-tenant subdomain portals: admin.animuslab.dev (Node Whitelist Cockpit), hub.animuslab.dev (Real-Time Violation Stream), and oversight.animuslab.dev (Gated Mission Replay Engine with zero-knowledge file path redaction).",
+  },
+  {
+    date: "June 30, 2026",
+    year: "2026",
+    tag: "Release",
+    title: "Canon v0.1.0 released",
+    desc: "First production version of the governance knowledge integrity engine. Includes SHA-256 state tracking, evidence package generation, and append-only ledger functionality.",
+  },
+  {
+    date: "June 25, 2026",
+    year: "2026",
+    tag: "Policy",
+    title: "Financial Stability Board consultation response submitted",
+    desc: "Formal submission regarding deterministic runtime governance requirements for AI systems in systemic financial infrastructure.",
+  },
+  {
+    date: "June 18, 2026",
+    year: "2026",
+    tag: "Research",
+    title: "Anchor governance mappings expanded",
+    desc: "Added comprehensive AST rule sets for OWASP Top 10, enabling stricter compile-time verification.",
+  },
+  {
+    date: "May 2026",
+    year: "2026",
+    tag: "Case study",
+    title: "Knight Capital case study published",
+    desc: "Detailed forensic modelling of authority overreach using historical incident data to test runtime containment boundaries.",
+  },
+  {
+    date: "April 2026",
+    year: "2026",
+    tag: "Publication",
+    title: "Anchor preprint published on Zenodo",
+    desc: "Released the foundational paper: \u201cAnchor: A Federated Governance Engine for Agentic Systems.\u201d",
+  },
+  {
+    date: "March 2026",
+    year: "2026",
+    tag: "Institution",
+    title: "AnimusLab Constitution v1.0 finalized",
+    desc: "Established the institutional charter defining principles of truth over optics, evidence supremacy, and long-term continuity.",
+  },
+];
 
+const TAG_TONE = {
+  Release: "sage",
+  Infrastructure: "steel",
+  Policy: "ochre",
+  Research: "brass",
+  "Case study": "vermilion",
+  Publication: "plum",
+  Institution: "brass",
+} as const;
+
+export default function LogPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex-grow max-w-4xl mx-auto w-full px-6 py-24">
-        {/* HERO */}
-        <section className="mb-16">
-          <p className="text-xs uppercase tracking-[0.25em] text-neutral-500 mb-6 font-mono">
-            Development Log
-          </p>
-          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-white mb-6">
-            Transparent Record of Progress
-          </h1>
-          <p className="text-lg text-neutral-400 leading-relaxed max-w-2xl">
-            AnimusLab maintains a public, chronological log of all major research releases, regulatory contributions, infrastructure milestones, and institutional decisions. We believe transparency builds trust.
-          </p>
-        </section>
+      <main className="flex-1">
+        <PageHero
+          eyebrow="Development log"
+          title="A transparent record of progress."
+          lead="AnimusLab maintains a public, chronological log of research releases, regulatory contributions, infrastructure milestones, and institutional decisions. Transparency is a precondition for trust, not a marketing posture."
+          meta={[
+            { label: "Entries", value: String(TIMELINE.length) },
+            { label: "Window", value: "Mar — Aug 2026" },
+            { label: "Cadence", value: "Event-driven" },
+            { label: "Policy", value: "Never retracted" },
+          ]}
+        />
 
-        {/* TIMELINE */}
-        <section className="relative border-l border-neutral-950 pl-8 space-y-12">
-          {timeline.map((item, index) => (
-            <div key={index} className="relative group">
-              {/* Bullet circle */}
-              <div className="absolute -left-[37px] top-1.5 h-3.5 w-3.5 rounded-full border border-indigo-500 bg-[#050505] group-hover:bg-indigo-500 transition-colors" />
-              
-              <div className="space-y-2">
-                <span className="text-xs font-mono text-indigo-400 font-bold block">
-                  {item.date}
-                </span>
-                <h2 className="text-xl font-bold text-white tracking-tight group-hover:text-indigo-400 transition-colors">
-                  {item.title}
-                </h2>
-                <p className="text-neutral-400 text-sm leading-relaxed max-w-2xl font-mono">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </section>
+        <Section bordered>
+          <div className="border-t border-line">
+            {TIMELINE.map((item, index) => (
+              <article
+                key={`${item.date}-${item.title}`}
+                className="group grid gap-4 border-b border-line py-8 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10 md:py-10"
+              >
+                <div className="flex items-baseline gap-3 md:block">
+                  <time className="font-mono text-[10px] uppercase tracking-[0.14em] text-brass-400">
+                    {item.date}
+                  </time>
+                  <span className="font-mono text-[10px] text-faint md:mt-2 md:block">
+                    {String(TIMELINE.length - index).padStart(2, "0")}
+                  </span>
+                </div>
 
-        <section className="mt-20 border-t border-neutral-900 pt-10 text-center">
-          <p className="text-xs font-mono text-neutral-500">
-            This log is updated in real time. Contributions and feedback welcome.
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Badge tone={TAG_TONE[item.tag as keyof typeof TAG_TONE]}>
+                      {item.tag}
+                    </Badge>
+                  </div>
+                  <h2 className="mt-3 font-display text-2xl leading-snug text-bone md:text-[1.75rem]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+                    {item.desc}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+            Log maintained continuously · Corrections appended, never removed
           </p>
-        </section>
+        </Section>
       </main>
 
       <Footer />

@@ -8,10 +8,7 @@ export async function POST(request: Request) {
       event_id,
       silo_id,
       project_name,
-      identity_fingerprint,
       compliance_verdict,
-      risk_score,
-      violations,
     } = body;
 
     const txId = `tx_${Math.random().toString(36).substring(2, 12)}_${Date.now().toString(36)}`;
@@ -26,9 +23,10 @@ export async function POST(request: Request) {
       event_id: event_id || "evt_unnamed",
       processing_latency_us: Math.round((performance.now() - startTime) * 1000),
     });
-  } catch (err: any) {
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Telemetry ingestion error';
     return NextResponse.json(
-      { error: err.message || 'Telemetry ingestion error' },
+      { error: message },
       { status: 400 }
     );
   }

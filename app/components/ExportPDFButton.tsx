@@ -6,9 +6,9 @@ export default function ExportPDFButton() {
   return (
     <button
       onClick={() => window.print()}
-      className="block w-full text-center bg-white/5 border border-neutral-850 hover:bg-white/10 hover:border-neutral-700 text-white px-4 py-2.5 text-xs font-mono font-bold transition-all rounded-sm cursor-pointer"
+      className="block w-full cursor-pointer border border-line-strong px-4 py-2.5 text-center font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-bone-dim transition-colors hover:border-brass-400 hover:text-brass-200"
     >
-      EXPORT DOSSIER PDF
+      Export dossier PDF
     </button>
   );
 }

@@ -4,6 +4,13 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Link from "next/link";
 import MermaidDiagram from "../../components/MermaidDiagram";
+import {
+  ButtonLink,
+  Eyebrow,
+  PageHero,
+  Section,
+  SectionHead,
+} from "../../components/SiteUI";
 
 interface Props {
   params: Promise<{
@@ -32,9 +39,9 @@ const TRACKS_DETAIL: Record<string, TrackDetail> = {
     overview: "Academic safety research often suffers from a gap between high-level alignment theory and low-level runtime execution. AnimusLab provides researchers with formal execution models, open-source AST parsers, and zero-copy interception benchmarks to validate cognitive boundary proofs in real-world systems.",
     builtByLab: "AnimusLab engineered the PyO3 Rust AST scanner kernel, Diamond Cage WASM sandbox, and Ed25519 Decision Audit Chain (DAC) formal proof specification (SSRN preprint / Zenodo DOI 10.5281/zenodo.19734724).",
     mermaidChart: `graph TD
-    classDef theory fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8;
-    classDef lab fill:#1e1b4b,stroke:#6366f1,stroke-width:1.5px,color:#c7d2fe;
-    classDef proof fill:#064e3b,stroke:#34d399,stroke-width:1px,color:#a7f3d0;
+    classDef theory fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad;
+    classDef lab fill:#11120c,stroke:#92965b,stroke-width:1.5px,color:#dcdbb7;
+    classDef proof fill:#1d1d13,stroke:#74d7ff,stroke-width:1px,color:#c9c79b;
 
     T1["Neuro-Symbolic Cognitive Proofs"] --> L1["AnimusLab Research Engine"]
     T2["Zero-Knowledge Replay Schemas"] --> L1
@@ -94,9 +101,9 @@ with guard.isolate(namespace="academic-lab") as env:
     overview: "Regulatory frameworks such as the EU AI Act (Regulation EU 2024/1689), SEC Rule 15c3, and RBI Model Risk guidelines demand verifiable auditability. We build domain-specific .anchor policy compilers that turn statutory language directly into deterministic machine-enforced invariants.",
     builtByLab: "AnimusLab published 20+ production-grade .anchor policy catalogs covering EU AI Act (Articles 5, 12, 14, 19, 50, 99), SEC SCI/15c3, FINRA 3110, OWASP LLM Top 10, and NIST AI RMF.",
     mermaidChart: `graph TD
-    classDef law fill:#1f190d,stroke:#f59e0b,stroke-width:1px,color:#fde68a;
-    classDef dsl fill:#111827,stroke:#6366f1,stroke-width:1.5px,color:#e5e5e5;
-    classDef audit fill:#14532d,stroke:#22c55e,stroke-width:1px,color:#86efac;
+    classDef law fill:#1f1b10,stroke:#b8a160,stroke-width:1px,color:#e0d2a8;
+    classDef dsl fill:#14150e,stroke:#92965b,stroke-width:1.5px,color:#d6d7b2;
+    classDef audit fill:#11120c,stroke:#b4b27f,stroke-width:1px,color:#c9c79b;
 
     L1["EU AI Act Article 12 Log Rules"] --> D1["Anchor Statutory Compiler"]
     L2["SEC Rule 15c3 Pre-Trade Gate"] --> D1
@@ -152,9 +159,9 @@ mitigation = "hard_block"`,
     overview: "Enterprise adoption requires zero friction. The anchor-audit PyPI package integrates directly into Python and Rust environments using single-line decorators (@anchor.guard), enforcing zero-copy PyO3 stream interception before actions hit production networks.",
     builtByLab: "AnimusLab shipped anchor-audit v6.0.1 to PyPI, complete with live FastAPI gate routers, WebSocket telemetry streaming, Prisma persistence, and multi-tenant control portals.",
     mermaidChart: `graph TD
-    classDef ent fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8;
-    classDef guard fill:#7f1d1d,stroke:#ef4444,stroke-width:1.5px,color:#fca5a5;
-    classDef safe fill:#14532d,stroke:#22c55e,stroke-width:1px,color:#86efac;
+    classDef ent fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad;
+    classDef guard fill:#2c0a0d,stroke:#cb5258,stroke-width:1.5px,color:#ebb0b2;
+    classDef safe fill:#11120c,stroke:#b4b27f,stroke-width:1px,color:#c9c79b;
 
     E1["Enterprise LLM Tool Call"] --> G1["Anchor Guard Interceptor"]
     G1 -->|Check Invariant Matrix| G2["Diamond Cage WASM Sandbox"]
@@ -210,9 +217,9 @@ def execute_wire_transfer(amount: float, recipient: str):
     overview: "The AnimusLab ecosystem relies on open infrastructure. Contributors work across high-performance Rust scanning engines, PyO3 bindings, Tree-sitter AST queries, Next.js sovereign portals, and .anchor policy rule DSLs.",
     builtByLab: "AnimusLab open-sourced the Anchor kernel, animus-manifesto frontend, and the animuslab-case-studies forensic archive containing 5 deep real-world incident models.",
     mermaidChart: `graph TD
-    classDef dev fill:#0f0f15,stroke:#2e2e3f,stroke-width:1px,color:#818cf8;
-    classDef core fill:#1e1b4b,stroke:#6366f1,stroke-width:1.5px,color:#c7d2fe;
-    classDef ship fill:#064e3b,stroke:#34d399,stroke-width:1px,color:#a7f3d0;
+    classDef dev fill:#0c0d09,stroke:#4a4a35,stroke-width:1px,color:#c9c3ad;
+    classDef core fill:#11120c,stroke:#92965b,stroke-width:1.5px,color:#dcdbb7;
+    classDef ship fill:#1d1d13,stroke:#74d7ff,stroke-width:1px,color:#c9c79b;
 
     D1["Open Source Contributor PR"] --> C1["Rust / Python CI Suite"]
     C1 -->|1. Tree-sitter Query Test| C2["Diamond Cage WASM Build"]
@@ -282,137 +289,167 @@ export default async function CollaborateTrackPage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex-1 max-w-5xl mx-auto px-6 py-24 w-full">
-        <Link
-          href="/collaborate"
-          className="text-xs uppercase tracking-widest text-neutral-500 hover:text-indigo-400 font-mono font-bold block mb-8 transition-colors"
-        >
-          ← Back to Collaboration Overview
-        </Link>
+      <main className="flex-1">
+        <div className="shell pt-10">
+          <Link
+            href="/collaborate"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-faint transition-colors hover:text-brass-300"
+          >
+            ← Collaboration overview
+          </Link>
+        </div>
 
-        <section className="space-y-12">
-          {/* HEADER */}
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 bg-indigo-950/40 border border-indigo-500/30 px-3 py-1 rounded-full text-[11px] font-mono font-bold text-indigo-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse" />
-              COLLABORATION TRACK // {detail.title.toUpperCase()}
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white tracking-tight leading-tight">
-              {detail.subtitle}
-            </h1>
-          </div>
+        <PageHero
+          eyebrow={`Collaboration track · ${detail.title}`}
+          title={detail.subtitle}
+          lead={detail.desc}
+          meta={[
+            { label: "Track", value: detail.title },
+            { label: "Targets", value: String(detail.workstreams.length) },
+            { label: "Access", value: "By inquiry" },
+          ]}
+        />
 
-          <p className="text-neutral-300 text-lg leading-relaxed max-w-3xl font-sans font-light">
-            {detail.desc}
-          </p>
-
-          {/* OVERVIEW & WHAT WE BUILT */}
-          <div className="grid md:grid-cols-2 gap-8 font-mono text-xs">
-            <div className="border border-neutral-900 bg-neutral-950/40 p-6 space-y-3 rounded-sm">
-              <span className="text-indigo-400 font-bold uppercase tracking-wider block">// Program Scope &amp; Methodology</span>
-              <p className="text-neutral-400 leading-relaxed font-sans text-sm">
+        <Section bordered tone="raised">
+          <div className="grid gap-px border border-line bg-line md:grid-cols-2">
+            <div className="bg-ink p-7 md:p-8">
+              <Eyebrow line={false}>Program scope & methodology</Eyebrow>
+              <p className="mt-4 text-sm leading-relaxed text-bone-dim/85">
                 {detail.overview}
               </p>
             </div>
-            <div className="border border-neutral-900 bg-neutral-950/40 p-6 space-y-3 rounded-sm">
-              <span className="text-emerald-400 font-bold uppercase tracking-wider block">// Implemented by AnimusLab</span>
-              <p className="text-neutral-400 leading-relaxed font-sans text-sm">
+            <div className="bg-ink p-7 md:p-8">
+              <Eyebrow line={false}>Implemented by AnimusLab</Eyebrow>
+              <p className="mt-4 text-sm leading-relaxed text-bone-dim/85">
                 {detail.builtByLab}
               </p>
             </div>
           </div>
+        </Section>
 
-          {/* MERMAID ARCHITECTURE DIAGRAM */}
-          <div className="border-t border-neutral-900 pt-10 space-y-4">
-            <h2 className="text-xs uppercase tracking-wider text-indigo-400 font-mono font-bold">
-              // Collaboration Framework &amp; Technical Execution Diagram
-            </h2>
-            <div className="border border-neutral-900 bg-[#080808]/40 p-6 rounded-sm">
-              <MermaidDiagram chart={detail.mermaidChart} label={`COLLAB_${detail.title.toUpperCase()}_DIAGRAM`} />
-            </div>
+        <Section bordered>
+          <div className="flex flex-col gap-3 border-b border-line pb-5 md:flex-row md:items-end md:justify-between">
+            <Eyebrow>
+              Collaboration framework & technical execution diagram
+            </Eyebrow>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+              COLLAB_{detail.title.toUpperCase()}_DIAGRAM
+            </span>
           </div>
-
-          {/* CODE / IMPLEMENTATION EXAMPLE */}
-          <div className="border-t border-neutral-900 pt-10 space-y-4">
-            <h2 className="text-xs uppercase tracking-wider text-amber-400 font-mono font-bold">
-              // Reference Implementation &amp; Execution Snippet
-            </h2>
-            <pre className="p-6 border border-neutral-900 bg-black text-xs font-mono text-indigo-300/90 rounded-sm overflow-x-auto leading-relaxed">
-              <code>{detail.codeSnippet}</code>
-            </pre>
+          <div className="mt-8 border border-line bg-[#050603] p-5 md:p-7">
+            <MermaidDiagram
+              chart={detail.mermaidChart}
+              label={`COLLAB_${detail.title.toUpperCase()}_DIAGRAM`}
+            />
           </div>
+        </Section>
 
-          {/* OBJECTIVES */}
-          <div className="border-t border-neutral-900 pt-10 space-y-6">
-            <h2 className="text-xs uppercase tracking-wider text-indigo-400 font-mono font-bold">// Key Operational Deliverables &amp; Workstreams</h2>
-            <ul className="space-y-4 font-mono text-sm text-neutral-400">
-              {detail.bullets.map((bullet, i) => {
-                const [title, desc] = bullet.split(": ");
-                return (
-                  <li key={i} className="flex gap-3 bg-neutral-950/20 border border-neutral-900/60 p-4 rounded-sm">
-                    <span className="text-indigo-400 font-bold">//</span>
-                    <span>
-                      <strong className="text-white">{title}:</strong> {desc}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+        <Section bordered tone="quiet">
+          <div className="flex flex-col gap-3 border-b border-line pb-5">
+            <Eyebrow>Reference implementation & execution snippet</Eyebrow>
           </div>
+          <pre className="mt-8 overflow-x-auto border border-line bg-[#050603] p-5 font-mono text-[12px] leading-relaxed text-brass-200 md:p-6">
+            <code>{detail.codeSnippet}</code>
+          </pre>
+        </Section>
 
-          {/* ACTIVE WORKSTREAMS */}
-          <div className="border-t border-neutral-900 pt-10 space-y-6">
-            <h2 className="text-xs uppercase tracking-wider text-indigo-400 font-mono font-bold">// Active Collaboration Targets</h2>
-            <div className="grid md:grid-cols-3 gap-6 font-mono text-xs">
-              {detail.workstreams.map((ws, idx) => (
-                <div key={idx} className="border border-neutral-900 p-6 bg-[#070707]/30 flex flex-col justify-between space-y-4 rounded-sm">
-                  <div className="space-y-2">
-                    <span className="text-[10px] text-neutral-500 font-bold">TARGET 0{idx + 1}</span>
-                    <h3 className="text-sm font-bold text-white">{ws.title}</h3>
-                    <p className="text-neutral-400 text-[11px] leading-relaxed font-sans">{ws.detail}</p>
-                  </div>
-                  <span className="text-[10px] text-indigo-400 font-bold border-t border-neutral-900 pt-3 block">{ws.action} →</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* GETTING STARTED */}
-          <div className="border-t border-neutral-900 pt-10 space-y-6">
-            <h2 className="text-xs uppercase tracking-wider text-emerald-400 font-mono font-bold">// Step-by-Step Participation Guide</h2>
-            <div className="space-y-3 font-mono text-xs">
-              {detail.gettingStarted.map((step, idx) => (
-                <div key={idx} className="flex items-start gap-4 p-4 border border-neutral-900 bg-neutral-950/40 rounded-sm">
-                  <span className="h-6 w-6 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-bold text-[11px] shrink-0">
-                    {idx + 1}
+        <Section bordered>
+          <SectionHead
+            index="§ 04"
+            eyebrow="Key operational deliverables"
+            title="What the track produces."
+          />
+          <ul className="mt-12 border-t border-line">
+            {detail.bullets.map((bullet, i) => {
+              const [title, desc] = bullet.split(": ");
+              return (
+                <li
+                  key={i}
+                  className="grid gap-3 border-b border-line py-5 md:grid-cols-[3.5rem_minmax(0,1fr)] md:gap-6"
+                >
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-brass-400">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-neutral-300 pt-0.5 leading-relaxed">{step}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+                  <p className="text-sm leading-relaxed text-muted">
+                    <strong className="font-medium text-bone">{title}:</strong>{" "}
+                    {desc}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
 
-          {/* CTA */}
-          <div className="pt-10 flex flex-wrap gap-4 font-mono text-xs">
-            <a
-              href={`mailto:tan@animuslab.dev?subject=AnimusLab%20-%20Collaboration%20Inquiry%20(${encodeURIComponent(detail.title)})`}
-              className="bg-white text-black hover:bg-neutral-200 px-8 py-4 text-sm font-bold transition-all rounded-sm shadow-md"
-            >
-              Inquire About {detail.title} →
-            </a>
-            <a
-              href="https://github.com/AnimusLab/Anchor"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-neutral-800 hover:border-neutral-700 text-neutral-300 hover:text-white px-8 py-4 text-sm font-bold transition-all rounded-sm"
-            >
-              Explore Repositories on GitHub
-            </a>
+        <Section bordered tone="raised">
+          <SectionHead
+            index="§ 05"
+            eyebrow="Active collaboration targets"
+            title="Open workstreams."
+          />
+          <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+            {detail.workstreams.map((ws, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col justify-between bg-ink p-7"
+              >
+                <div>
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-faint">
+                    TARGET {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-5 font-display text-xl leading-snug text-bone">
+                    {ws.title}
+                  </h3>
+                  <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                    {ws.detail}
+                  </p>
+                </div>
+                <span className="mt-7 border-t border-line pt-3 font-mono text-[9.5px] uppercase tracking-[0.1em] text-brass-300">
+                  {ws.action} →
+                </span>
+              </div>
+            ))}
           </div>
-        </section>
+        </Section>
+
+        <Section bordered>
+          <SectionHead
+            index="§ 06"
+            eyebrow="Participation guide"
+            title="How to start."
+          />
+          <ol className="mt-12 border-t border-line">
+            {detail.gettingStarted.map((step, idx) => (
+              <li
+                key={idx}
+                className="grid gap-4 border-b border-line py-5 md:grid-cols-[3.5rem_minmax(0,1fr)] md:items-baseline md:gap-6"
+              >
+                <span className="grid h-7 w-7 place-items-center border border-sage-500/40 font-mono text-[10px] text-sage-300">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p className="text-sm leading-relaxed text-bone-dim">{step}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
+            <ButtonLink
+              href={`mailto:tan@animuslab.dev?subject=AnimusLab%20-%20Collaboration%20Inquiry%20(${encodeURIComponent(detail.title)})`}
+              external
+            >
+              Inquire about {detail.title}
+            </ButtonLink>
+            <ButtonLink
+              href="https://github.com/AnimusLab/Anchor"
+              variant="secondary"
+              external
+            >
+              Explore repositories
+            </ButtonLink>
+          </div>
+        </Section>
       </main>
 
       <Footer />

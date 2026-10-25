@@ -2,6 +2,12 @@
 
 import React, { useState } from "react";
 import { ContentItem } from "@/lib/content";
+import {
+  ArrowLink,
+  Badge,
+  Section,
+  SectionHead,
+} from "../components/SiteUI";
 
 interface ResearchClientProps {
   initialOutputs: ContentItem[];
@@ -9,12 +15,21 @@ interface ResearchClientProps {
   statusRows: Array<{ name: string; status: string; type: string }>;
 }
 
+function statusTone(status: string) {
+  if (status === "Published" || status.includes("Released")) return "sage";
+  if (status === "Submitted") return "steel";
+  if (status.toLowerCase().includes("preparation")) return "ochre";
+  return "brass";
+}
+
 export default function ResearchClient({
   initialOutputs,
   initialNotes,
   statusRows,
 }: ResearchClientProps) {
-  const [expandedSlugs, setExpandedSlugs] = useState<Record<string, boolean>>({});
+  const [expandedSlugs, setExpandedSlugs] = useState<Record<string, boolean>>(
+    {}
+  );
 
   const toggleExpand = (slug: string) => {
     setExpandedSlugs((prev) => ({
@@ -25,242 +40,228 @@ export default function ResearchClient({
 
   return (
     <>
-      {/* STATUS TABLE */}
-      <section className="px-6 md:px-12 py-16 border-b border-neutral-900 bg-[#070707]/10">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-xs uppercase tracking-widest text-indigo-400 font-mono mb-6">// Active Momentum</h2>
-          <h3 className="text-2xl font-semibold text-white mb-6">Research &amp; Systems Status</h3>
-          <div className="border border-neutral-900 overflow-hidden font-mono text-sm">
-            <table className="min-w-full divide-y divide-neutral-900">
-              <thead className="bg-[#0a0a0a]">
-                <tr>
-                  <th className="px-6 py-4 text-left text-xs uppercase tracking-wider text-neutral-500">Project / Paper</th>
-                  <th className="px-6 py-4 text-left text-xs uppercase tracking-wider text-neutral-500">Type</th>
-                  <th className="px-6 py-4 text-right text-xs uppercase tracking-wider text-neutral-500">Status</th>
+      {/* STATUS */}
+      <Section bordered tone="raised">
+        <SectionHead
+          index="§ 01"
+          eyebrow="Active momentum"
+          title="Research & systems status."
+          aside={
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              Updated continuously
+            </span>
+          }
+        />
+
+        <div className="mt-12 overflow-x-auto border border-line scroll-fade-x">
+          <table className="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line bg-ink-3/40">
+                <th className="px-6 py-3.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-faint">
+                  Project / paper
+                </th>
+                <th className="px-6 py-3.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-faint">
+                  Type
+                </th>
+                <th className="px-6 py-3.5 text-right font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-faint">
+                  Status
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {statusRows.map((row) => (
+                <tr
+                  key={row.name}
+                  className="border-b border-line/70 last:border-b-0"
+                >
+                  <td className="px-6 py-4 text-sm text-bone">{row.name}</td>
+                  <td className="px-6 py-4 font-mono text-[11px] uppercase tracking-[0.08em] text-faint">
+                    {row.type}
+                  </td>
+                  <td className="px-6 py-4 text-right">
+                    <Badge tone={statusTone(row.status)}>{row.status}</Badge>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-900 bg-neutral-950/20">
-                {statusRows.map((row) => (
-                  <tr key={row.name}>
-                    <td className="px-6 py-4 text-white font-bold">{row.name}</td>
-                    <td className="px-6 py-4 text-neutral-400">{row.type}</td>
-                    <td className="px-6 py-4 text-right">
-                      <span className={`inline-block px-2 py-0.5 border text-xs font-bold rounded-sm ${
-                        row.status.includes("Released") || row.status === "Submitted"
-                          ? "border-emerald-950 bg-emerald-950/20 text-emerald-400"
-                          : "border-indigo-950 bg-indigo-950/20 text-indigo-400"
-                      }`}>
-                        {row.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </section>
+      </Section>
 
-      {/* PUBLICATIONS & OUTPUTS */}
-      <section className="px-6 md:px-12 py-24 border-b border-neutral-900">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-3xl font-semibold text-white">Publications &amp; Submissions</h2>
-            <span className="text-sm text-neutral-500 font-mono">
-              {initialOutputs.length} Dynamic Outputs
+      {/* OUTPUTS */}
+      <Section bordered>
+        <SectionHead
+          index="§ 02"
+          eyebrow="Publications & submissions"
+          title="Dynamic outputs."
+          aside={
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              {initialOutputs.length} records
             </span>
-          </div>
+          }
+        />
 
-          <div className="space-y-8">
-            {initialOutputs.map((item: ContentItem) => {
-              const isExpanded = !!expandedSlugs[item.slug];
-              return (
-                <article
-                  key={item.slug}
-                  className="border border-neutral-900 p-8 transition-colors bg-neutral-950/20 space-y-6"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-4 mb-3">
-                      {item.category && (
-                        <span className="text-xs uppercase tracking-[0.2em] text-indigo-400 font-mono font-bold">
-                          {item.category}
-                        </span>
-                      )}
-                      {item.date && (
-                        <span className="text-sm text-neutral-500 font-mono">
-                          {item.date}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                      {item.id && (
-                        <span className="text-xs text-neutral-500 font-mono tracking-[0.2em] pt-1.5">
-                          {item.id}
-                        </span>
-                      )}
-                      <h3 className="text-2xl font-bold text-white tracking-tight">
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {item.excerpt && !isExpanded && (
-                    <p className="text-neutral-400 leading-relaxed">
-                      {item.excerpt}
-                    </p>
+        <div className="mt-12 border-t border-line">
+          {initialOutputs.map((item: ContentItem) => {
+            const isExpanded = !!expandedSlugs[item.slug];
+            return (
+              <article
+                key={item.slug}
+                className="border-b border-line py-8 md:py-10"
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  {item.category && (
+                    <Badge tone="brass">{item.category}</Badge>
                   )}
-
-                  {isExpanded && (
-                    <div className="border-t border-neutral-900 pt-6 text-sm text-neutral-300 space-y-4 leading-relaxed font-mono whitespace-pre-wrap bg-neutral-950/40 p-5 border rounded">
-                      {item.content}
-                    </div>
-                  )}
-
-                  {/* Metadata Badges */}
-                  <div className="flex flex-wrap gap-2 font-mono text-xs">
-                    {item.status && (
-                      <span className={`px-3 py-1 rounded-sm border ${
-                        item.status === "Published" || item.status === "Submitted"
-                          ? "border-emerald-950 bg-emerald-950/20 text-emerald-400"
-                          : item.status.toLowerCase().includes("preparation")
-                          ? "border-amber-900/60 bg-amber-950/10 text-amber-400"
-                          : "border-indigo-900/60 bg-indigo-950/20 text-indigo-400"
-                      }`}>
-                        Status: {item.status}
-                      </span>
-                    )}
-                    {item.venue && (
-                      <span className="border border-neutral-800 px-3 py-1 rounded-sm text-neutral-300">
-                        Venue: {item.venue}
-                      </span>
-                    )}
-                    {item.publisher && (
-                      <span className="border border-neutral-800 px-3 py-1 rounded-sm text-neutral-300">
-                        Publisher: {item.publisher}
-                      </span>
-                    )}
-                    {item.doi && (
-                      <span className="border border-emerald-900/60 bg-emerald-950/10 text-emerald-400 px-3 py-1 rounded-sm">
-                        DOI: {item.doi}
-                      </span>
-                    )}
-                    <span className="border border-neutral-800 px-3 py-1 rounded-sm text-neutral-400">
-                      Open Source
+                  {item.date && (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                      {item.date}
                     </span>
-                    <span className="border border-neutral-800 px-3 py-1 rounded-sm text-neutral-400">
-                      Apache 2.0
+                  )}
+                  {item.id && (
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-faint">
+                      {item.id}
                     </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-6 font-mono text-sm pt-2">
-                    <button
-                      onClick={() => toggleExpand(item.slug)}
-                      className="text-white hover:text-neutral-300 font-bold cursor-pointer"
-                    >
-                      {isExpanded ? "[Collapse Brief]" : "[Read Content/Brief →]"}
-                    </button>
-                    {item.pdf && (
-                      <a
-                        href={item.pdf}
-                        download
-                        className="text-indigo-400 hover:text-indigo-300 font-bold"
-                      >
-                        [Download PDF]
-                      </a>
-                    )}
-                    {item.doi && (
-                      <a
-                        href={`https://doi.org/${item.doi}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-neutral-500 hover:text-neutral-300"
-                      >
-                        [DOI Citation]
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* RESEARCH NOTES */}
-      <section className="px-6 md:px-12 py-24 bg-[#070707]/10">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-3xl font-semibold text-white">Research Notes</h2>
-            <span className="text-sm text-neutral-500 font-mono">
-              {initialNotes.length} Notes
-            </span>
-          </div>
-
-          <div className="space-y-8">
-            {initialNotes.map((note: ContentItem) => {
-              const isExpanded = !!expandedSlugs[note.slug];
-              return (
-                <article
-                  key={note.slug}
-                  className="border border-neutral-900 p-8 transition-colors bg-neutral-950/20 space-y-6"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-4 mb-3">
-                      {note.date && (
-                        <span className="text-sm text-neutral-500 font-mono">
-                          {note.date}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      {note.id && (
-                        <span className="text-xs text-neutral-500 font-mono tracking-[0.2em]">
-                          {note.id}
-                        </span>
-                      )}
-                      <h3 className="text-2xl font-bold text-white tracking-tight">
-                        {note.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {note.excerpt && !isExpanded && (
-                    <p className="text-neutral-400 leading-relaxed">
-                      {note.excerpt}
-                    </p>
                   )}
+                </div>
 
-                  {isExpanded && (
-                    <div className="border-t border-neutral-900 pt-6 text-sm text-neutral-300 space-y-4 leading-relaxed font-mono whitespace-pre-wrap bg-neutral-950/40 p-5 border rounded">
-                      {note.content}
-                    </div>
-                  )}
+                <h3 className="mt-4 max-w-3xl font-display text-2xl leading-snug text-bone md:text-[1.7rem]">
+                  {item.title}
+                </h3>
 
-                  <div className="flex gap-6 font-mono text-sm pt-2">
-                    <button
-                      onClick={() => toggleExpand(note.slug)}
-                      className="text-white hover:text-neutral-300 font-bold cursor-pointer"
-                    >
-                      {isExpanded ? "[Collapse Log]" : "[Read Content →]"}
-                    </button>
-                    {note.pdf && (
-                      <a
-                        href={note.pdf}
-                        download
-                        className="text-indigo-400 hover:text-indigo-300 font-bold"
-                      >
-                        [Download PDF]
-                      </a>
-                    )}
+                {item.excerpt && !isExpanded && (
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+                    {item.excerpt}
+                  </p>
+                )}
+
+                {isExpanded && (
+                  <div className="mt-6 max-w-3xl whitespace-pre-wrap border border-line bg-ink-2/60 p-5 font-mono text-[12.5px] leading-relaxed text-bone-dim">
+                    {item.content}
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                )}
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {item.status && (
+                    <Badge tone={statusTone(item.status)}>
+                      Status: {item.status}
+                    </Badge>
+                  )}
+                  {item.venue && <Badge>Venue: {item.venue}</Badge>}
+                  {item.publisher && <Badge>Publisher: {item.publisher}</Badge>}
+                  {item.doi && <Badge tone="sage">DOI: {item.doi}</Badge>}
+                  <Badge>Open source</Badge>
+                  <Badge>Apache 2.0</Badge>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4">
+                  <button
+                    onClick={() => toggleExpand(item.slug)}
+                    className="font-mono text-[10px] uppercase tracking-[0.12em] text-bone transition-colors hover:text-brass-300"
+                  >
+                    {isExpanded ? "Collapse brief" : "Read content / brief"}
+                  </button>
+                  {item.pdf && (
+                    <a
+                      href={item.pdf}
+                      download
+                      className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass-300 hover:text-brass-200"
+                    >
+                      Download PDF
+                    </a>
+                  )}
+                  {item.doi && (
+                    <a
+                      href={`https://doi.org/${item.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint hover:text-bone"
+                    >
+                      DOI citation ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
-      </section>
+      </Section>
+
+      {/* NOTES */}
+      <Section bordered tone="quiet">
+        <SectionHead
+          index="§ 03"
+          eyebrow="Research notes"
+          title="Working notes."
+          aside={
+            <div className="flex items-center gap-6">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                {initialNotes.length} notes
+              </span>
+              <ArrowLink href="/research/index">Full catalog</ArrowLink>
+            </div>
+          }
+        />
+
+        <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-2">
+          {initialNotes.map((note: ContentItem) => {
+            const isExpanded = !!expandedSlugs[note.slug];
+            return (
+              <article
+                key={note.slug}
+                className="flex flex-col bg-ink p-7 md:p-8"
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  {note.date && (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass-400">
+                      {note.date}
+                    </span>
+                  )}
+                  {note.id && (
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-faint">
+                      {note.id}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="mt-4 font-display text-xl leading-snug text-bone">
+                  {note.title}
+                </h3>
+
+                {note.excerpt && !isExpanded && (
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {note.excerpt}
+                  </p>
+                )}
+
+                {isExpanded && (
+                  <div className="mt-4 whitespace-pre-wrap border border-line bg-ink-2/60 p-4 font-mono text-[12px] leading-relaxed text-bone-dim">
+                    {note.content}
+                  </div>
+                )}
+
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-4">
+                  <button
+                    onClick={() => toggleExpand(note.slug)}
+                    className="font-mono text-[10px] uppercase tracking-[0.12em] text-bone transition-colors hover:text-brass-300"
+                  >
+                    {isExpanded ? "Collapse log" : "Read content"}
+                  </button>
+                  {note.pdf && (
+                    <a
+                      href={note.pdf}
+                      download
+                      className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass-300 hover:text-brass-200"
+                    >
+                      PDF
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </Section>
     </>
   );
 }
