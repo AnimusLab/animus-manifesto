@@ -2,8 +2,8 @@
    ANCHOR GOVERNANCE VIOLATIONS
 ================================================================================
 
-Scan Source: D:\animus-manifesto\app\architecture\ArchitectureClient.tsx
-Timestamp:   2026-10-05 20:51:42
+Scan Source: D:\animus-manifesto\app\about\page.tsx
+Timestamp:   2026-10-25 01:59:19
 
 --- SCAN STATISTICS ---
 Files Scanned: 1

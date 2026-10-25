@@ -1,9 +1,9 @@
 {
   "is_compliant": true,
-  "rule_version": "6.0.0",
-  "scan_latency_us": 754,
+  "rule_version": "6.0.6",
+  "scan_latency_us": 2005,
   "files_scanned": 1,
-  "lines_scanned": 439,
+  "lines_scanned": 360,
   "risk_score": 0.0,
   "risk_level": "LOW",
   "total_violations": 0,
